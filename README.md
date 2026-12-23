@@ -23,7 +23,7 @@ npm test
 npm run preview -- --port 5174
 ```
 
-HeroUI 2 proporciona botones, switches, accesibilidad y el tema de color; Vaul implementa los paneles inferiores. Anime.js 4 anima la mascota SVG original, las entradas y la esfera. NumberFlow anima el temporizador. Framer Motion es dependencia de HeroUI; las animaciones propias usan Anime.js.
+HeroUI 2 proporciona los componentes de interfaz: Card, Button, Switch, Slider, Progress, Accordion, Input, Chip y Drawer. Tailwind se usa para la distribución responsive y dimensiones. `src/index.css` únicamente contiene las tres directivas de Tailwind. Anime.js 4 anima la mascota SVG original, las entradas y la esfera. NumberFlow anima el temporizador. Framer Motion es dependencia de HeroUI; las animaciones propias usan Anime.js.
 
 Incluye inicio, biblioteca filtrable con nueve prácticas, favoritas, plan semanal, preparación, duración de 1/2/3/5/10 minutos, check-in opcional antes y después, sesión con pausa/reinicio y alternativa de grounding, cierre, historial y promedios personales. Se puede omitir la retención en caja y 4–7–8. Las sesiones, música y narración se pausan al ocultar la pestaña. Los ejercicios no respiratorios recorren sus indicaciones a lo largo de la duración elegida, sin imponer un ritmo de respiración.
 
@@ -41,9 +41,9 @@ Cuatro grabaciones reales de bibliotecas CC0: Pretty y jazz aug 10 10 22 2021 (A
 
 En producción se registra un service worker que guarda el shell, los guiones y las nueve voces (unos 6.1 MB). El botón “Guardar música sin conexión” descarga las cuatro pistas (unos 18 MB) a Cache Storage. El worker responde a peticiones Range de música y voz y permite recargar y reproducir sin red. La primera descarga necesita conexión y espacio de almacenamiento. Las fuentes usan su fallback local al no haber red. En desarrollo no se registra el worker. La instalación en pantalla de inicio depende del soporte del navegador; se incluye manifest.
 
-El panel de Vaul tiene un contenedor sin scroll y un cuerpo con scroll limitado al contenido. El pseudo-elemento extendido de Vaul está desactivado para impedir el espacio vacío que producía un recorrido adicional de dos alturas de panel.
+Los paneles usan Drawer de HeroUI con `placement="bottom"` y `scrollBehavior="inside"`. El cuerpo conserva el tamaño natural de sus controles para que los paneles largos se recorran sin recortar botones.
 
-Paleta lavanda y durazno, basada en «lavender inspiration2» de jana.uchytilova en [Adobe Color](https://color.adobe.com/explore?q=lavender). El tema claro combina fondo cálido #FFF8F3, lavanda #755896 y durazno #FFE1CC. El modo oscuro usa fondo ciruela #211925, lavanda #CBB0E6 y acentos durazno suaves. Los colores semánticos se centralizan en `src/theme.css`, coordinados con los controles de HeroUI. Espaciado, jerarquía, contraste y controles móviles siguen Refactoring UI.
+Paleta lavanda y durazno, basada en «lavender inspiration2» de jana.uchytilova en [Adobe Color](https://color.adobe.com/explore?q=lavender). El tema claro combina fondo cálido #FFF8F3, lavanda #755896 y durazno #FFE1CC. El modo oscuro usa fondo ciruela #211925, lavanda #CBB0E6 y acentos durazno suaves. Los colores semánticos se definen en los temas de HeroUI de `tailwind.config.js`. Se utilizan las variantes y estilos predeterminados de sus componentes. Espaciado, jerarquía, contraste y controles móviles siguen Refactoring UI.
 
 La pasada de diseño usa [unslop-ui v2](https://github.com/JCarterJohnson/vibecoded-design-tells/blob/main/skill/SKILL.md), localizada en [Reddit](https://www.reddit.com/r/ClaudeAI/comments/1ubc02m/unslopui_v2_a_claude_skill_that_flags_and_removes/). Se preservó la paleta aprobada y la mascota original; se retiraron etiquetas de relleno, tarjetas repetidas y animaciones de entrada uniformes. El inicio prioriza comenzar una sesión, y la biblioteca usa filas legibles. No se usa Impeccable ni se añadieron dependencias de diseño. `scripts/devibe_scan.py` procede de ese repositorio y usa solo la biblioteca estándar de Python. `npm run design:scan` ejecuta el escáner orientativo; no sustituye revisar las capturas.
 

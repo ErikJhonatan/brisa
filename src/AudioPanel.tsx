@@ -1,80 +1,97 @@
-import { Switch } from "@heroui/react";
+import { Button, Card, CardBody, Slider, Switch, Link } from "@heroui/react";
 import { Headphones, Pause, Play, Volume2, Wind } from "lucide-react";
 import { tracks, type AudioSettings } from "./audio";
+
 type Props = {
   value: AudioSettings;
   onChange: (value: AudioSettings) => void;
   preview: boolean;
   onPreview: () => void;
 };
+
 export default function AudioPanel({
   value,
   onChange,
   preview,
   onPreview,
 }: Props) {
+  const track = tracks.find((item) => item.id === value.track);
   return (
-    <section className="audio-panel" aria-label="Sonido y música">
-      <div className="panel-section-title">
-        <Headphones size={19} />
-        <h3>Tu ambiente</h3>
-      </div>
-      <p>
-        Grabaciones de bibliotecas con licencia CC0. Descargadas en la app, sin
-        anuncios.
-      </p>
-      <div className="track-list" role="group" aria-label="Elegir música">
-        {tracks.map((track) => (
-          <button
-            key={track.id}
-            className={value.track === track.id ? "selected" : ""}
-            aria-pressed={value.track === track.id}
-            onClick={() => onChange({ ...value, track: track.id })}
+    <section className="flex flex-col gap-4" aria-label="Sonido y música">
+      <h3 className="flex items-center gap-2 text-lg font-semibold">
+        <Headphones size={19} /> Tu ambiente
+      </h3>
+      <div
+        className="flex flex-col gap-2"
+        role="group"
+        aria-label="Elegir música"
+      >
+        {tracks.map((item) => (
+          <Card
+            key={item.id}
+            isPressable
+            fullWidth
+            shadow="none"
+            onPress={() => onChange({ ...value, track: item.id })}
+            aria-pressed={value.track === item.id}
+            className={value.track === item.id ? "bg-content3" : "bg-content1"}
           >
-            <span className="track-cover" aria-hidden="true">
-              {track.id === "off" ? (
-                <Volume2 size={18} />
-              ) : (
-                <Headphones size={18} />
+            <CardBody className="flex-row items-center gap-3 text-left">
+              <div
+                className="flex size-10 shrink-0 items-center justify-center rounded-medium bg-default-100 text-primary"
+                aria-hidden="true"
+              >
+                {item.id === "off" ? (
+                  <Volume2 size={18} />
+                ) : (
+                  <Headphones size={18} />
+                )}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium">{item.name}</p>
+                <p className="text-xs text-default-500">{item.style}</p>
+              </div>
+              {value.track === item.id && (
+                <span
+                  aria-hidden="true"
+                  className="size-2 shrink-0 rounded-full bg-primary"
+                />
               )}
-            </span>
-            <span>
-              <strong>{track.name}</strong>
-              <small>{track.style}</small>
-            </span>
-            <span className="radio-dot" />
-          </button>
+            </CardBody>
+          </Card>
         ))}
       </div>
       {value.track !== "off" && (
         <>
-          <button className="preview-button" onClick={onPreview}>
-            {preview ? <Pause size={16} /> : <Play size={16} />}{" "}
+          <Button
+            variant="flat"
+            color="primary"
+            onPress={onPreview}
+            startContent={preview ? <Pause size={16} /> : <Play size={16} />}
+          >
             {preview ? "Detener muestra" : "Escuchar muestra"}
-          </button>
-          <label className="volume-label">
-            Volumen de música{" "}
-            <output>{Math.round(value.musicVolume * 100)}%</output>
-            <input
-              aria-label="Volumen de música"
-              type="range"
-              min="0"
-              max="1"
-              step="0.05"
-              value={value.musicVolume}
-              onChange={(e) =>
-                onChange({ ...value, musicVolume: Number(e.target.value) })
-              }
-            />
-          </label>
+          </Button>
+          <Slider
+            label="Volumen de música"
+            value={value.musicVolume}
+            minValue={0}
+            maxValue={1}
+            step={0.05}
+            formatOptions={{ style: "percent" }}
+            onChange={(volume) =>
+              onChange({ ...value, musicVolume: Number(volume) })
+            }
+          />
         </>
       )}
-      <div className="preference-row">
+      <div className="flex items-center justify-between gap-4">
         <div>
-          <strong>
+          <p className="flex items-center gap-2 text-sm font-medium">
             <Wind size={16} /> Sonido de respiración
-          </strong>
-          <span>Aire suave al inhalar y al exhalar</span>
+          </p>
+          <p className="text-xs text-default-500">
+            Aire suave al inhalar y al exhalar
+          </p>
         </div>
         <Switch
           aria-label="Sonido de respiración"
@@ -83,37 +100,28 @@ export default function AudioPanel({
         />
       </div>
       {value.breath && (
-        <label className="volume-label">
-          Volumen de respiración{" "}
-          <output>{Math.round(value.breathVolume * 100)}%</output>
-          <input
-            aria-label="Volumen de respiración"
-            type="range"
-            min="0"
-            max="1"
-            step="0.05"
-            value={value.breathVolume}
-            onChange={(e) =>
-              onChange({ ...value, breathVolume: Number(e.target.value) })
-            }
-          />
-        </label>
+        <Slider
+          label="Volumen de respiración"
+          value={value.breathVolume}
+          minValue={0}
+          maxValue={1}
+          step={0.05}
+          formatOptions={{ style: "percent" }}
+          onChange={(volume) =>
+            onChange({ ...value, breathVolume: Number(volume) })
+          }
+        />
       )}
-      {value.track !== "off" && (
-        <p className="small-copy">
-          {tracks.find((t) => t.id === value.track)?.author} ·{" "}
-          <a
-            href={tracks.find((t) => t.id === value.track)?.source}
-            target="_blank"
-            rel="noreferrer"
-          >
+      {track?.file && (
+        <p className="text-xs text-default-500">
+          {track.author} ·{" "}
+          <Link href={track.source} isExternal size="sm">
             Fuente y licencia CC0
-          </a>
+          </Link>
         </p>
       )}
-      <p className="small-copy">
-        La música acompaña la práctica; también puedes meditar en silencio.
-        Empieza a volumen bajo.
+      <p className="text-xs text-default-500">
+        Elige silencio si te ayuda a concentrarte. Empieza a volumen bajo.
       </p>
     </section>
   );

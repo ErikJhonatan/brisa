@@ -61,6 +61,7 @@ await page.getByRole('button', { name: 'Continuar', exact: true }).click();
 await page.clock.fastForward(61_000);
 await page.clock.resume();
 await page.getByRole('heading', { name: /Gracias por/ }).waitFor();
+await page.emulateMedia({ reducedMotion: 'reduce' });
 await page.getByRole('button', { name: 'Más tranquilo/a' }).click();
 await page.locator('.checkin').getByRole('button', {name:'2',exact:true}).click();
 await page.getByRole('button', { name: 'Volver al inicio' }).click();
@@ -68,7 +69,10 @@ await page.getByRole('button', { name: 'Mi espacio', exact: true }).click();
 assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('brisa-history')).length), 1);
 assert.deepEqual(await page.evaluate(() => {const e=JSON.parse(localStorage.getItem('brisa-history'))[0];return [e.before,e.after];}),[6,2]);
 await page.getByRole('button', { name: 'Cerrar panel' }).click();
+await page.getByRole('dialog').waitFor({ state: 'hidden' });
 await page.reload();
+// The remaining checks exercise the reduced-motion drawer and saved preferences.
+await page.emulateMedia({ reducedMotion: 'reduce' });
 await page.getByRole('button', { name: 'Mi espacio', exact: true }).click();
 await page.getByText('pausas completadas').waitFor();
 await page.getByRole('button', { name: 'Cerrar panel' }).click();

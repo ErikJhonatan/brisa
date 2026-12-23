@@ -1,10 +1,24 @@
 import { useEffect, useRef, useState } from "react";
-import { Button, Switch } from "@heroui/react";
+import {
+  Accordion,
+  AccordionItem,
+  Button,
+  Card,
+  CardBody,
+  Chip,
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerHeader,
+  Input,
+  Link,
+  Progress,
+  Slider,
+  Switch,
+} from "@heroui/react";
 import { animate, createScope, stagger } from "animejs";
 import NumberFlow from "@number-flow/react";
-import { Drawer } from "vaul";
 import {
-  ArrowDown,
   ArrowLeft,
   ArrowRight,
   Check,
@@ -93,11 +107,13 @@ export default function App() {
   const reduced = settings.reduced;
   useEffect(() => {
     document.documentElement.classList.toggle("dark", settings.dark);
-    document.documentElement.style.colorScheme = settings.dark ? "dark" : "light";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute(
-      "content",
-      settings.dark ? "#211925" : "#FFF8F3",
-    );
+    document.documentElement.classList.toggle("light", !settings.dark);
+    document.documentElement.style.colorScheme = settings.dark
+      ? "dark"
+      : "light";
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", settings.dark ? "#211925" : "#FFF8F3");
   }, [settings.dark]);
   const setHaptics = (haptics: boolean) =>
     setSettings((s) => ({ ...s, haptics }));
@@ -560,179 +576,251 @@ export default function App() {
   }
   function testVibration() {
     if (!hasHaptics) {
-      setHapticStatus("Este navegador no ofrece vibración. Prueba Chrome en Android; Safari de iPhone no la admite.");
+      setHapticStatus(
+        "Este navegador no ofrece vibración. Prueba Chrome en Android; Safari de iPhone no la admite.",
+      );
       return;
     }
     const accepted = vibrate([250, 150, 250]);
-    setHapticStatus(accepted
-      ? "Prueba enviada: dos pulsos. ¿Los sentiste? El navegador no puede confirmar si el motor vibró."
-      : "El navegador rechazó la vibración. Abre Brisa directamente en Chrome y vuelve a pulsar Probar vibración.");
+    setHapticStatus(
+      accepted
+        ? "Prueba enviada: dos pulsos. ¿Los sentiste? El navegador no puede confirmar si el motor vibró."
+        : "El navegador rechazó la vibración. Abre Brisa directamente en Chrome y vuelve a pulsar Probar vibración.",
+    );
   }
   function vibrationHelp() {
-    return <div className="sound-details">
-      <button className="secondary-action" onClick={testVibration}>Probar vibración</button>
-      {hapticStatus && <p className="small-copy" role="status">{hapticStatus}</p>}
-      <details className="sound-details">
-        <summary>¿No sientes la vibración?</summary>
-        <p className="small-copy">En Android, revisa Ajustes → Sonido y vibración → Respuesta háptica o Vibrar al tocar. Los nombres varían según el celular. Para probar, desactiva No molestar y el modo silencio, y abre esta página directamente en Chrome.</p>
-        <p className="small-copy">Activa Guía con vibración antes de comenzar. Los pulsos acompañan los cambios de etapa después de la introducción de voz, con la pantalla encendida y Brisa visible. La web no puede forzar la vibración si el sistema la bloquea.</p>
-      </details>
-    </div>;
+    return (
+      <div className="space-y-3">
+        <Button
+          className="h-auto min-h-10 max-w-full whitespace-normal py-2"
+          onPress={testVibration}
+          variant="light"
+          color="primary"
+        >
+          Probar vibración
+        </Button>
+        {hapticStatus && (
+          <p className="text-xs leading-relaxed text-default-500" role="status">
+            {hapticStatus}
+          </p>
+        )}
+        <Accordion variant="splitted" className="px-0">
+          <AccordionItem
+            key="details"
+            title={
+              <span className="flex items-center gap-2 text-sm font-medium">
+                ¿No sientes la vibración?
+              </span>
+            }
+          >
+            <div className="flex flex-col gap-3">
+              <p className="text-xs leading-relaxed text-default-500">
+                En Android, revisa Ajustes → Sonido y vibración → Respuesta
+                háptica o Vibrar al tocar. Los nombres varían según el celular.
+                Para probar, desactiva No molestar y el modo silencio, y abre
+                esta página directamente en Chrome.
+              </p>
+              <p className="text-xs leading-relaxed text-default-500">
+                Activa Guía con vibración antes de comenzar. Los pulsos
+                acompañan los cambios de etapa después de la introducción de
+                voz, con la pantalla encendida y Brisa visible. La web no puede
+                forzar la vibración si el sistema la bloquea.
+              </p>
+            </div>
+          </AccordionItem>
+        </Accordion>
+      </div>
+    );
   }
   function practiceCard(practice: Practice, compact = false) {
     const Icon = icons[practice.icon];
     return (
-      <button
+      <Card
         key={practice.id}
-        className={`practice-card ${practice.tone} ${compact ? "compact" : ""}`}
-        onClick={() => choose(practice)}
+        isPressable
+        fullWidth
+        shadow="sm"
+        onPress={() => choose(practice)}
+        className="practice-card"
       >
-        <div className="practice-art">
-          <Icon size={compact ? 28 : 36} strokeWidth={1.4} />
-          {!compact && <span className="art-ring" />}
-        </div>
-        <div className="practice-copy">
-          <span className="technique-label">{practice.subtitle}</span>
-          <h3>{practice.name}</h3>
-          {settings.favorites.includes(practice.id) && (
-            <span className="favorite-marker">
-              <Star size={12} fill="currentColor" /> Favorita
-            </span>
-          )}
-          {!compact && <p>{practice.description}</p>}
-          <span className="duration">
-            <Clock3 size={13} />
-            {practice.minutes} min <span>· {practice.category}</span>
-          </span>
-        </div>
-        <span className="card-arrow">
-          <ArrowRight size={18} />
-        </span>
-      </button>
+        <CardBody className="flex-row items-center gap-3">
+          <div
+            className={`flex size-12 shrink-0 items-center justify-center rounded-large text-primary sm:size-16 ${practice.tone === "peach" ? "bg-content2" : "bg-content3"}`}
+          >
+            <Icon size={26} strokeWidth={1.5} />
+          </div>
+          <div className="practice-copy min-w-0 flex-1 space-y-1 text-left">
+            <p className="text-xs text-default-500">{practice.subtitle}</p>
+            <h3 className="text-base font-medium">{practice.name}</h3>
+            {settings.favorites.includes(practice.id) && (
+              <Chip
+                size="sm"
+                variant="flat"
+                color="primary"
+                startContent={<Star size={12} />}
+              >
+                Favorita
+              </Chip>
+            )}
+            {!compact && (
+              <p className="text-sm text-default-500">{practice.description}</p>
+            )}
+            <p className="flex flex-wrap items-center gap-1 text-xs text-default-500">
+              <Clock3 size={13} /> {practice.minutes} min · {practice.category}
+            </p>
+          </div>
+          <ArrowRight size={18} className="shrink-0 text-primary" />
+        </CardBody>
+      </Card>
     );
   }
 
   return (
-    <div ref={root} className={`app ${quiet ? "reduce-motion" : ""}`}>
-      <a href="#main" className="skip-link">
+    <div
+      ref={root}
+      className="mx-auto min-h-dvh w-full max-w-3xl bg-background text-foreground pb-28"
+    >
+      <a href="#main" className="sr-only focus:not-sr-only">
         Ir al contenido
       </a>
       {page !== "session" && (
-        <header className="header">
-          <button
-            className="wordmark"
+        <header className="flex items-center justify-between px-5 py-5 sm:px-8">
+          <Button
+            className="flex items-center gap-2 text-xl font-semibold"
             aria-label="Brisa, inicio"
-            onClick={() => go("home")}
+            onPress={() => go("home")}
+            variant="light"
+            color="primary"
           >
             <Flower2 size={29} strokeWidth={1.6} />
-            brisa<span>un poquito de paz</span>
-          </button>
+            brisa
+          </Button>
           <Button
             isIconOnly
             variant="light"
             radius="full"
             aria-label="Abrir ajustes"
-            className="settings-button"
+            color="primary"
             onPress={() => setDrawer("settings")}
           >
             <Settings2 size={21} />
           </Button>
         </header>
       )}
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} className="outline-none">
         {page === "home" && (
-          <div className="page home-page">
+          <div className="flex flex-col gap-7 px-5 pt-4 sm:px-8">
             {reminderDue && (
-              <div className="reminder-banner" role="status">
+              <div
+                className="flex items-center gap-2 rounded-medium bg-content3 p-3 text-sm"
+                role="status"
+              >
                 <Bell size={19} />
                 <p>Es un buen momento para tu pausa.</p>
-                <button
+                <Button
                   aria-label="Descartar recordatorio"
-                  onClick={() => setReminderDue(false)}
+                  onPress={() => setReminderDue(false)}
+                  variant="light"
+                  color="primary"
                 >
                   <X size={18} />
-                </button>
+                </Button>
               </div>
             )}
-            <section className="greeting reveal">
-              <h1>
+            <section className="order-1 space-y-3">
+              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
                 Baja el ritmo.
                 <br />
                 Vuelve a ti.
               </h1>
-              <p>Una pausa breve puede ser un buen comienzo.</p>
+              <p className="text-sm text-default-500">
+                Una pausa breve puede ser un buen comienzo.
+              </p>
             </section>
-            <section className="daily-plan">
-              <div className="section-heading">
-                <h2>Tu semana, a tu ritmo</h2>
-                <button
-                  className="text-button"
-                  onClick={() => setDrawer("space")}
+            <section className="order-4 space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-xl font-semibold">Tu semana, a tu ritmo</h2>
+                <Button
+                  onPress={() => setDrawer("space")}
+                  variant="light"
+                  color="primary"
+                  size="sm"
                 >
                   {weekCount}/{settings.goal} días
-                </button>
+                </Button>
               </div>
-              <div className="week-strip">
+              <div className="grid grid-cols-7 gap-1">
                 {["L", "M", "M", "J", "V", "S", "D"].map((day, i) => (
-                  <button
+                  <Button
                     key={i}
                     aria-label={`Día ${i + 1}: ${practices.find((p) => p.id === plan[i])?.name}`}
-                    className={`${activeDays.has(week[i]) ? "done" : ""} ${planDay === i ? "selected" : ""}`}
-                    onClick={() => setPlanDay(i)}
+                    onPress={() => setPlanDay(i)}
+                    color={planDay === i ? "primary" : "default"}
+                    variant={planDay === i ? "solid" : "flat"}
+                    size="sm"
+                    className="min-w-0 h-16 flex-col gap-1 px-1"
                   >
                     <span>{day}</span>
                     <span>
                       {activeDays.has(week[i]) ? <Check size={17} /> : i + 1}
                     </span>
-                  </button>
+                  </Button>
                 ))}
               </div>
-              <button
-                className="plan-recommendation"
-                onClick={() =>
+              <Button
+                className="h-auto min-h-14 w-full justify-between gap-3 whitespace-normal py-2 text-left"
+                onPress={() =>
                   choose(practices.find((p) => p.id === plan[planDay])!)
                 }
+                variant="light"
+                color="primary"
               >
                 <span>
                   <strong>
                     {practices.find((p) => p.id === plan[planDay])?.name}
                   </strong>
-                  <small>Práctica sugerida para el día {planDay + 1}</small>
+                  <small className="block text-xs">
+                    Práctica sugerida para el día {planDay + 1}
+                  </small>
                 </span>
                 <Play size={18} />
-              </button>
+              </Button>
             </section>
-            <section className="hero-card reveal">
-              <div className="hero-art">
-                <span className="hero-cloud cloud-one" />
-                <span className="hero-cloud cloud-two" />
-                <Mascot still={quiet} />
+            <Card className="hero-card order-2 bg-content2" shadow="none">
+              <CardBody className="grid gap-1 p-2 sm:grid-cols-2 sm:items-center">
+                <div className="flex items-center justify-center p-4 sm:order-2">
+                  <div className="w-56 max-w-full">
+                    <Mascot still={quiet} />
+                  </div>
+                </div>
+                <div className="flex flex-col items-start gap-3 p-5 sm:order-1">
+                  <h2 className="text-xl font-semibold">Respira conmigo</h2>
+                  <p className="text-sm text-default-500">
+                    Prueba el suspiro cíclico.
+                    <br />
+                    Yo te acompaño.
+                  </p>
+                  <Button
+                    color="primary"
+                    className="primary-button"
+                    fullWidth
+                    size="lg"
+                    radius="lg"
+                    onPress={() => choose(practices[0])}
+                  >
+                    Comenzar 1 minuto <Play size={16} fill="currentColor" />
+                  </Button>
+                  <span className="text-xs text-default-500">
+                    Puedes ajustar la duración antes de empezar.
+                  </span>
+                </div>
+              </CardBody>
+            </Card>
+            <section className="order-3 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-xl font-semibold">¿Qué necesitas hoy?</h2>
               </div>
-              <div className="hero-copy">
-                <h2>Respira conmigo</h2>
-                <p>
-                  Prueba el suspiro cíclico.
-                  <br />
-                  Yo te acompaño.
-                </p>
-                <Button
-                  color="primary"
-                  className="primary-button"
-                  radius="lg"
-                  onPress={() => choose(practices[0])}
-                >
-                  Comenzar 1 minuto <Play size={16} fill="currentColor" />
-                </Button>
-                <span className="hero-footnote">
-                  Puedes ajustar la duración antes de empezar.
-                </span>
-              </div>
-            </section>
-            <section className="mood-section reveal">
-              <div className="section-heading">
-                <h2>¿Qué necesitas hoy?</h2>
-              </div>
-              <div className="intent-grid">
+              <div className="grid grid-cols-3 gap-2">
                 {[
                   {
                     text: "Calmarme",
@@ -753,36 +841,39 @@ export default function App() {
                     tone: "lavender",
                   },
                 ].map((item) => (
-                  <button
-                    className={`intent ${item.tone}`}
+                  <Button
                     key={item.text}
-                    onClick={() => {
+                    onPress={() => {
                       setFilter(item.filter);
                       go("practices");
                     }}
+                    color="primary"
+                    variant="flat"
+                    className="h-14 min-w-0 flex-col gap-1 px-1 text-xs sm:flex-row sm:text-sm"
                   >
                     <item.icon size={25} strokeWidth={1.5} />
                     <span>{item.text}</span>
-                  </button>
+                  </Button>
                 ))}
               </div>
             </section>
-            <section className="reveal">
-              <div className="section-heading">
+            <section className="order-5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h2>Más prácticas</h2>
+                  <h2 className="text-xl font-semibold">Más prácticas</h2>
                 </div>
-                <button
-                  className="text-button"
-                  onClick={() => {
+                <Button
+                  onPress={() => {
                     setFilter("Todas");
                     go("practices");
                   }}
+                  variant="light"
+                  color="primary"
                 >
                   Ver todas
-                </button>
+                </Button>
               </div>
-              <div className="home-practices">
+              <div className="grid gap-3 sm:grid-cols-2">
                 {recommendations.map((p) => practiceCard(p, true))}
               </div>
             </section>
@@ -790,30 +881,37 @@ export default function App() {
         )}
 
         {page === "practices" && (
-          <div className="page practices-page">
-            <section className="reveal">
-              <h1>Prácticas</h1>
-              <p>
+          <div className="flex flex-col gap-6 px-5 pt-4 sm:px-8">
+            <section className="space-y-3">
+              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                Prácticas
+              </h1>
+              <p className="text-sm text-default-500">
                 Respirar, enfocarte o descansar.
                 <br />
                 Elige por dónde empezar.
               </p>
             </section>
-            <div className="filters reveal" aria-label="Filtrar prácticas">
+            <div
+              className="flex flex-wrap gap-2"
+              aria-label="Filtrar prácticas"
+            >
               {["Todas", "Calma", "Enfoque", "Descanso", "Favoritas"].map(
                 (value) => (
-                  <button
+                  <Button
                     key={value}
                     aria-pressed={filter === value}
-                    className={filter === value ? "active" : ""}
-                    onClick={() => setFilter(value)}
+                    onPress={() => setFilter(value)}
+                    color={filter === value ? "primary" : "default"}
+                    variant={filter === value ? "solid" : "flat"}
+                    size="sm"
                   >
                     {value}
-                  </button>
+                  </Button>
                 ),
               )}
             </div>
-            <div className="practice-grid reveal">
+            <div className="grid gap-3">
               {practices
                 .filter(
                   (p) =>
@@ -824,7 +922,7 @@ export default function App() {
                 )
                 .map((p) => practiceCard(p))}
               {filter === "Favoritas" && settings.favorites.length === 0 && (
-                <p className="empty-favorites">
+                <p className="py-8 text-center text-sm text-default-500">
                   Guarda una práctica con la estrella de su panel para
                   encontrarla aquí.
                 </p>
@@ -834,8 +932,8 @@ export default function App() {
         )}
 
         {page === "session" && (
-          <div className="session-page">
-            <header className="session-header">
+          <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-5 py-4 text-center">
+            <header className="flex w-full items-center justify-between">
               <Button
                 isIconOnly
                 variant="light"
@@ -845,7 +943,7 @@ export default function App() {
               >
                 <ArrowLeft size={22} />
               </Button>
-              <span className="wordmark">
+              <span className="flex items-center gap-2 text-xl font-semibold">
                 <Flower2 size={23} />
                 brisa
               </span>
@@ -865,12 +963,18 @@ export default function App() {
               </Button>
             </header>
             {complete ? (
-              <section className="completion reveal">
-                <span className="pill">
-                  <Check size={14} /> Sesión completada
-                </span>
-                <Mascot still={quiet} />
-                <h1>
+              <section className="flex w-full flex-col items-center gap-5 pb-6">
+                <Chip
+                  color="primary"
+                  variant="flat"
+                  startContent={<Check size={14} />}
+                >
+                  Sesión completada
+                </Chip>
+                <div className="w-56 max-w-full">
+                  <Mascot still={quiet} />
+                </div>
+                <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
                   Gracias por
                   <br />
                   volver a ti.
@@ -881,17 +985,19 @@ export default function App() {
                   <br />
                   ¿Cómo te sientes ahora?
                 </p>
-                <div className="mood-options">
+                <div className="flex flex-wrap justify-center gap-2">
                   {["Más tranquilo/a", "Igual", "Con incomodidad"].map(
                     (value) => (
-                      <button
+                      <Button
                         key={value}
                         aria-pressed={mood === value}
-                        className={mood === value ? "selected" : ""}
-                        onClick={() => setMood(value)}
+                        onPress={() => setMood(value)}
+                        color={mood === value ? "primary" : "default"}
+                        variant={mood === value ? "solid" : "flat"}
+                        size="sm"
                       >
                         {value}
-                      </button>
+                      </Button>
                     ),
                   )}
                 </div>
@@ -901,27 +1007,38 @@ export default function App() {
                     siente el apoyo de tus pies.
                   </p>
                 )}
-                <fieldset className="checkin">
-                  <legend>
-                    ¿Cuánta tensión notas ahora? <span>Opcional</span>
+                <fieldset className="checkin w-full space-y-3">
+                  <legend className="text-sm font-medium">
+                    ¿Cuánta tensión notas ahora?{" "}
+                    <span className="ml-1 text-xs font-normal text-default-500">
+                      Opcional
+                    </span>
                   </legend>
-                  <div className="rating-buttons">
+                  <div className="grid grid-cols-6 gap-1">
                     {[0, 2, 4, 6, 8, 10].map((value) => (
-                      <button
+                      <Button
                         key={value}
                         aria-pressed={after === value}
-                        onClick={() => setAfter(value)}
+                        onPress={() => setAfter(value)}
+                        color={after === value ? "primary" : "default"}
+                        variant={after === value ? "solid" : "flat"}
+                        size="sm"
+                        className="min-w-0 px-1"
                       >
                         {value}
-                      </button>
+                      </Button>
                     ))}
                   </div>
-                  <p>0 = nada de tensión · 10 = mucha tensión</p>
+                  <p className="text-xs text-default-500">
+                    0 = nada de tensión · 10 = mucha tensión
+                  </p>
                 </fieldset>
                 <Button
                   color="primary"
                   radius="lg"
                   className="primary-button"
+                  fullWidth
+                  size="lg"
                   onPress={leave}
                 >
                   Volver al inicio <ArrowRight size={18} />
@@ -930,23 +1047,32 @@ export default function App() {
               </section>
             ) : (
               <>
-                <div className="session-title">
-                  <h1>{selected.name}</h1>
-                  <p>{selected.subtitle}</p>
+                <div className="session-title mt-4 space-y-1">
+                  <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                    {selected.name}
+                  </h1>
+                  <p className="text-sm text-default-500">
+                    {selected.subtitle}
+                  </p>
                 </div>
-                <div className="breathing-stage">
-                  <div className="breath-track track-two" />
-                  <div className="breath-track track-one" />
-                  <div ref={orb} className={`breath-orb ${selected.tone}`}>
-                    <Mascot small still={true} />
+                <div className="relative flex h-72 w-full items-center justify-center">
+                  <div className="absolute size-72 rounded-full border border-divider" />
+                  <div className="absolute size-60 rounded-full border border-default-200" />
+                  <div
+                    ref={orb}
+                    className="relative flex size-48 items-center justify-center rounded-full bg-content2"
+                  >
+                    <div className="w-44">
+                      <Mascot small still={true} />
+                    </div>
                   </div>
                 </div>
                 <div
-                  className="phase-copy"
+                  className="min-h-16 space-y-2"
                   aria-live="polite"
                   aria-atomic="true"
                 >
-                  <h2>
+                  <h2 className="text-xl font-semibold">
                     {narrating
                       ? "Primero, te acompaño"
                       : running
@@ -964,7 +1090,7 @@ export default function App() {
                   </p>
                 </div>
                 <div
-                  className="session-time"
+                  className="flex items-center justify-center text-4xl tabular-nums text-primary"
                   aria-label={`${Math.floor(remaining / 60)} minutos y ${remaining % 60} segundos restantes`}
                 >
                   <NumberFlow
@@ -980,18 +1106,19 @@ export default function App() {
                     animated={!quiet}
                   />
                 </div>
-                <span className="time-label">Tiempo restante</span>
-                <div
-                  className="session-progress"
-                  role="progressbar"
+                <span className="text-xs text-default-500">
+                  Tiempo restante
+                </span>
+                <Progress
                   aria-label="Progreso de la sesión"
-                  aria-valuemin={0}
-                  aria-valuemax={total}
-                  aria-valuenow={elapsed}
-                >
-                  <div style={{ width: `${(elapsed / total) * 100}%` }} />
-                </div>
-                <div className="session-controls">
+                  value={elapsed}
+                  maxValue={total}
+                  size="sm"
+                  className="max-w-56"
+                  showValueLabel={false}
+                  disableAnimation={quiet}
+                />
+                <div className="flex w-full items-center justify-center gap-3">
                   <Button
                     isIconOnly
                     variant="light"
@@ -1015,7 +1142,8 @@ export default function App() {
                   <Button
                     color="primary"
                     radius="full"
-                    className="pause-button"
+                    className="min-w-36"
+                    size="lg"
                     onPress={() => {
                       if (narrating && voicePlayer.current) {
                         if (voicePlayer.current.paused) {
@@ -1057,50 +1185,66 @@ export default function App() {
                     }
                     isDisabled={!hasHaptics}
                     onPress={() => setVibration(!haptics)}
-                    className={haptics ? "haptic-active" : ""}
+                    color={haptics ? "primary" : "default"}
                   >
                     <Vibrate size={22} />
                   </Button>
                 </div>
                 {narrating && (
-                  <button className="end-button" onClick={skipIntro}>
+                  <Button
+                    className="h-auto min-h-10 max-w-full whitespace-normal py-2"
+                    onPress={skipIntro}
+                    variant="light"
+                    color="primary"
+                  >
                     Saltar introducción y comenzar
-                  </button>
+                  </Button>
                 )}
-                <button
-                  className="session-audio-button"
-                  onClick={() => {
+                <Button
+                  onPress={() => {
                     voicePlayer.current?.pause();
                     if (narrating) setIntroPaused(true);
                     setRunning(false);
                     setDrawer("settings");
                   }}
+                  variant="light"
+                  color="primary"
                 >
                   <Music2 size={17} />
                   {tracks.find((t) => t.id === settings.audio.track)?.name}{" "}
                   <Settings2 size={15} />
-                </button>
+                </Button>
                 {audioError && (
-                  <p className="inline-status" role="status">
+                  <p
+                    className="rounded-medium bg-content3 p-3 text-sm text-foreground"
+                    role="status"
+                  >
                     {audioError}
                   </p>
                 )}
-                <button className="end-button" onClick={leave}>
+                <Button
+                  className="h-auto min-h-10 max-w-full whitespace-normal py-2"
+                  onPress={leave}
+                  variant="light"
+                  color="primary"
+                >
                   Terminar por ahora
-                </button>
-                <p className="session-safety">
+                </Button>
+                <p className="text-xs text-default-500">
                   Si algo incomoda, vuelve a respirar naturalmente.
                 </p>
                 {selected.id !== "ground" && (
-                  <button
-                    className="grounding-link"
-                    onClick={() => {
+                  <Button
+                    className="h-auto min-h-10 max-w-full whitespace-normal py-2"
+                    onPress={() => {
                       setRunning(false);
                       choose(practices.find((p) => p.id === "ground")!);
                     }}
+                    variant="light"
+                    color="primary"
                   >
                     Esto me incomoda: cambiar a grounding
-                  </button>
+                  </Button>
                 )}
               </>
             )}
@@ -1108,645 +1252,759 @@ export default function App() {
         )}
       </main>
       {page !== "session" && (
-        <nav className="bottom-nav" aria-label="Navegación principal">
-          <button
-            className={page === "home" ? "active" : ""}
+        <nav
+          className="fixed inset-x-0 bottom-0 z-20 mx-auto flex w-full max-w-3xl items-center gap-2 border-t border-divider bg-background p-3"
+          aria-label="Navegación principal"
+        >
+          <Button
             aria-current={page === "home" ? "page" : undefined}
-            onClick={() => go("home")}
+            onPress={() => go("home")}
+            color={page === "home" ? "primary" : "default"}
+            variant={page === "home" ? "solid" : "flat"}
+            className="flex-1 h-14 min-w-0 flex-col gap-1"
           >
             <Home size={21} />
             <span>Inicio</span>
-          </button>
-          <button
-            className={page === "practices" ? "active" : ""}
+          </Button>
+          <Button
             aria-current={page === "practices" ? "page" : undefined}
-            onClick={() => go("practices")}
+            onPress={() => go("practices")}
+            color={page === "practices" ? "primary" : "default"}
+            variant={page === "practices" ? "solid" : "flat"}
+            className="flex-1 h-14 min-w-0 flex-col gap-1"
           >
             <Flower2 size={22} />
             <span>Prácticas</span>
-          </button>
-          <button onClick={() => setDrawer("space")}>
+          </Button>
+          <Button
+            onPress={() => setDrawer("space")}
+            variant="light"
+            color="primary"
+            className="flex-1 h-14 min-w-0 flex-col gap-1"
+          >
             <Heart size={21} />
             <span>Mi espacio</span>
-          </button>
+          </Button>
         </nav>
       )}
 
-      <Drawer.Root
-        open={drawer !== null}
+      <Drawer
+        isOpen={drawer !== null}
         onOpenChange={(open) => {
           if (!open) setDrawer(null);
         }}
-        autoFocus
-        handleOnly
+        placement="bottom"
+        size="3xl"
+        scrollBehavior="inside"
+        disableAnimation={quiet}
+        hideCloseButton
+        classNames={{
+          base: "mx-auto max-h-[92dvh]",
+          body: "drawer-scroll gap-5 [&>*]:shrink-0",
+        }}
       >
-        <Drawer.Portal>
-          <Drawer.Overlay className="drawer-overlay" />
-          <Drawer.Content className="drawer-content">
-            <Drawer.Handle
-              className="drawer-handle"
-              preventCycle
-              aria-label="Arrastrar para cerrar"
-            />
+        <DrawerContent>
+          <DrawerHeader className="flex items-center justify-between gap-3">
+            <h2 className="text-xl font-semibold">
+              {drawer === "practice"
+                ? selected.name
+                : drawer === "settings"
+                  ? "Tu forma de estar."
+                  : drawer === "space"
+                    ? "Tu pequeño espacio."
+                    : "Prácticas con contexto"}
+            </h2>
             <Button
               isIconOnly
-              radius="full"
               variant="light"
-              className="drawer-close"
               aria-label="Cerrar panel"
               onPress={() => setDrawer(null)}
             >
-              <X size={21} />
+              <X size={20} />
             </Button>
-            <div className="drawer-scroll" data-vaul-no-drag>
-              {drawer === "practice" && (
-                <>
-                  <span className={`drawer-art ${selected.tone}`}>
-                    {(() => {
-                      const Icon = icons[selected.icon];
-                      return <Icon size={30} strokeWidth={1.5} />;
-                    })()}
-                  </span>
-                  <span className="technique-label">{selected.subtitle}</span>
-                  <Drawer.Title>{selected.name}</Drawer.Title>
-                  <Drawer.Description>
-                    {selected.instruction}
-                  </Drawer.Description>
-                  <button
-                    className="favorite-button"
-                    aria-pressed={settings.favorites.includes(selected.id)}
-                    onClick={toggleFavorite}
-                  >
-                    <Star
-                      size={17}
-                      fill={
-                        settings.favorites.includes(selected.id)
-                          ? "currentColor"
-                          : "none"
-                      }
-                    />
-                    {settings.favorites.includes(selected.id)
-                      ? "Guardada en favoritas"
-                      : "Guardar práctica"}
-                  </button>
-                  <div className="duration-heading">
-                    <Clock3 size={16} />
-                    <strong>¿Cuánto tiempo tienes?</strong>
-                  </div>
-                  <div className="duration-options">
-                    {[1, 2, 3, 5, 10].map((value) => (
-                      <button
+          </DrawerHeader>
+          <DrawerBody className="pb-6">
+            {drawer === "practice" && (
+              <>
+                <span className="flex size-14 items-center justify-center rounded-large bg-content3 text-primary">
+                  {(() => {
+                    const Icon = icons[selected.icon];
+                    return <Icon size={30} strokeWidth={1.5} />;
+                  })()}
+                </span>
+                <span className="text-xs text-default-500">
+                  {selected.subtitle}
+                </span>
+                <p className="text-sm text-default-500">
+                  {selected.instruction}
+                </p>
+                <Button
+                  className="self-start"
+                  aria-pressed={settings.favorites.includes(selected.id)}
+                  onPress={toggleFavorite}
+                  color={
+                    settings.favorites.includes(selected.id)
+                      ? "primary"
+                      : "default"
+                  }
+                  variant={
+                    settings.favorites.includes(selected.id) ? "solid" : "flat"
+                  }
+                >
+                  <Star
+                    size={17}
+                    fill={
+                      settings.favorites.includes(selected.id)
+                        ? "currentColor"
+                        : "none"
+                    }
+                  />
+                  {settings.favorites.includes(selected.id)
+                    ? "Guardada en favoritas"
+                    : "Guardar práctica"}
+                </Button>
+                <div className="flex items-center gap-2 text-sm font-medium">
+                  <Clock3 size={16} />
+                  <strong>¿Cuánto tiempo tienes?</strong>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {[1, 2, 3, 5, 10].map((value) => (
+                    <Button
+                      key={value}
+                      aria-pressed={minutes === value}
+                      onPress={() => setMinutes(value)}
+                      color={minutes === value ? "primary" : "default"}
+                      variant={minutes === value ? "solid" : "flat"}
+                      size="sm"
+                    >
+                      {value} min {minutes === value && <Check size={14} />}
+                    </Button>
+                  ))}
+                </div>
+                {isBreathing(selected) &&
+                  selected.phases.some((p) => p.label.startsWith("Pausa")) && (
+                    <div className="flex items-center justify-between gap-4 text-sm [&>div]:space-y-1 [&>div>span]:block [&>div>span]:text-xs [&>div>span]:text-default-500">
+                      <div>
+                        <strong>Omitir retenciones</strong>
+                        <span>Conserva inhalación y exhalación</span>
+                      </div>
+                      <Switch
+                        aria-label="Omitir retenciones"
+                        isSelected={noHolds}
+                        onValueChange={setNoHolds}
+                      />
+                    </div>
+                  )}
+                <fieldset className="checkin w-full space-y-3">
+                  <legend className="text-sm font-medium">
+                    ¿Cuánta tensión notas?{" "}
+                    <span className="ml-1 text-xs font-normal text-default-500">
+                      Opcional
+                    </span>
+                  </legend>
+                  <div className="grid grid-cols-6 gap-1">
+                    {[0, 2, 4, 6, 8, 10].map((value) => (
+                      <Button
                         key={value}
-                        className={minutes === value ? "selected" : ""}
-                        aria-pressed={minutes === value}
-                        onClick={() => setMinutes(value)}
+                        aria-pressed={before === value}
+                        onPress={() => setBefore(value)}
+                        color={before === value ? "primary" : "default"}
+                        variant={before === value ? "solid" : "flat"}
+                        size="sm"
+                        className="min-w-0 px-1"
                       >
-                        {value} min {minutes === value && <Check size={14} />}
-                      </button>
+                        {value}
+                      </Button>
                     ))}
                   </div>
-                  {isBreathing(selected) &&
-                    selected.phases.some((p) =>
-                      p.label.startsWith("Pausa"),
-                    ) && (
-                      <div className="preference-row">
-                        <div>
-                          <strong>Omitir retenciones</strong>
-                          <span>Conserva inhalación y exhalación</span>
-                        </div>
-                        <Switch
-                          aria-label="Omitir retenciones"
-                          isSelected={noHolds}
-                          onValueChange={setNoHolds}
-                        />
-                      </div>
-                    )}
-                  <fieldset className="checkin">
-                    <legend>
-                      ¿Cuánta tensión notas? <span>Opcional</span>
-                    </legend>
-                    <div className="rating-buttons">
-                      {[0, 2, 4, 6, 8, 10].map((value) => (
-                        <button
-                          key={value}
-                          aria-pressed={before === value}
-                          onClick={() => setBefore(value)}
-                        >
-                          {value}
-                        </button>
-                      ))}
-                    </div>
-                    <p>0 = nada · 10 = mucha tensión</p>
-                  </fieldset>
-                  <details className="sound-details">
-                    <summary>
-                      <Music2 size={17} /> Música y respiración
-                    </summary>
-                    {audioPanel()}
-                  </details>
-                  <div className="preference-row">
-                    <div>
-                      <strong>Guía con vibración</strong>
-                      <span>
-                        {hasHaptics
-                          ? "Pulsos suaves entre cada etapa"
-                          : "No disponible en este navegador"}
-                      </span>
-                    </div>
-                    <Switch
-                      aria-label="Guía con vibración"
-                      isSelected={haptics}
-                      isDisabled={!hasHaptics}
-                      onValueChange={setVibration}
-                      color="primary"
-                    />
-                  </div>
-                  {vibrationHelp()}
-                  <p className="safety-note">
-                    {haptics ? "La vibración empieza al terminar la introducción de voz. " : ""}
-                    Respira cómodamente. Si notas mareo o más ansiedad, detente
-                    y vuelve a tu respiración natural.
+                  <p className="text-xs text-default-500">
+                    0 = nada · 10 = mucha tensión
                   </p>
-                  <Button
-                    color="primary"
-                    radius="lg"
-                    className="primary-button"
-                    onPress={start}
+                </fieldset>
+                <Accordion variant="splitted" className="px-0">
+                  <AccordionItem
+                    key="details"
+                    title={
+                      <span className="flex items-center gap-2 text-sm font-medium">
+                        <Music2 size={17} /> Música y respiración
+                      </span>
+                    }
                   >
-                    <Play size={18} fill="currentColor" /> Comenzar mi pausa
+                    <div className="flex flex-col gap-3">{audioPanel()}</div>
+                  </AccordionItem>
+                </Accordion>
+                <div className="flex items-center justify-between gap-4 text-sm [&>div]:space-y-1 [&>div>span]:block [&>div>span]:text-xs [&>div>span]:text-default-500">
+                  <div>
+                    <strong>Guía con vibración</strong>
+                    <span>
+                      {hasHaptics
+                        ? "Pulsos suaves entre cada etapa"
+                        : "No disponible en este navegador"}
+                    </span>
+                  </div>
+                  <Switch
+                    aria-label="Guía con vibración"
+                    isSelected={haptics}
+                    isDisabled={!hasHaptics}
+                    onValueChange={setVibration}
+                    color="primary"
+                  />
+                </div>
+                {vibrationHelp()}
+                <p className="text-xs leading-relaxed text-default-500">
+                  {haptics
+                    ? "La vibración empieza al terminar la introducción de voz. "
+                    : ""}
+                  Respira cómodamente. Si notas mareo o más ansiedad, detente y
+                  vuelve a tu respiración natural.
+                </p>
+                <Button
+                  color="primary"
+                  radius="lg"
+                  className="primary-button"
+                  fullWidth
+                  size="lg"
+                  onPress={start}
+                >
+                  <Play size={18} fill="currentColor" /> Comenzar mi pausa
+                </Button>
+                <p className="text-xs text-default-500">
+                  Guía visual{settings.audio.breath ? " y sonora" : ""}
+                  {settings.audio.track !== "off" ? " con música" : ""}
+                </p>
+              </>
+            )}
+            {drawer === "settings" && (
+              <>
+                <p className="text-sm text-default-500">
+                  Pequeños ajustes para sentirte a gusto.
+                </p>
+                <div className="flex items-center justify-between gap-4 text-sm [&>div]:space-y-1 [&>div>span]:block [&>div>span]:text-xs [&>div>span]:text-default-500">
+                  <div>
+                    <strong>Vibración suave</strong>
+                    <span>
+                      {hasHaptics
+                        ? "Acompaña las etapas de la práctica"
+                        : "Este navegador no admite vibración"}
+                    </span>
+                  </div>
+                  <Switch
+                    aria-label="Vibración suave"
+                    isDisabled={!hasHaptics}
+                    isSelected={haptics}
+                    onValueChange={setVibration}
+                  />
+                </div>
+                {vibrationHelp()}
+                <div className="flex items-center justify-between gap-4 text-sm [&>div]:space-y-1 [&>div>span]:block [&>div>span]:text-xs [&>div>span]:text-default-500">
+                  <div>
+                    <strong>Modo oscuro</strong>
+                    <span>Tonos cálidos para descansar la vista</span>
+                  </div>
+                  <Switch
+                    aria-label="Modo oscuro"
+                    isSelected={settings.dark}
+                    onValueChange={(dark) =>
+                      setSettings((s) => ({ ...s, dark }))
+                    }
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-4 text-sm [&>div]:space-y-1 [&>div>span]:block [&>div>span]:text-xs [&>div>span]:text-default-500">
+                  <div>
+                    <strong>Menos movimiento</strong>
+                    <span>
+                      {systemReduced
+                        ? "Activado por tu dispositivo"
+                        : "Una experiencia visual más quieta"}
+                    </span>
+                  </div>
+                  <Switch
+                    aria-label="Menos movimiento"
+                    isSelected={quiet}
+                    isDisabled={systemReduced}
+                    onValueChange={setReduced}
+                  />
+                </div>
+                {audioPanel()}
+                <div className="space-y-3">
+                  <Button
+                    className="h-auto min-h-10 max-w-full whitespace-normal py-2"
+                    isDisabled={downloading}
+                    onPress={() => void cacheMusic()}
+                    variant="light"
+                    color="primary"
+                  >
+                    <Download size={16} />
+                    {downloading
+                      ? "Descargando…"
+                      : "Guardar música sin conexión"}
                   </Button>
-                  <p className="drawer-footnote">
-                    Guía visual{settings.audio.breath ? " y sonora" : ""}
-                    {settings.audio.track !== "off" ? " con música" : ""}
+                  <p className="text-xs leading-relaxed text-default-500">
+                    Cuatro grabaciones, aproximadamente 18 MB. La app sin
+                    conexión se activa en la versión de producción después de
+                    abrirla una vez.
                   </p>
-                </>
-              )}
-              {drawer === "settings" && (
-                <>
-                  <Drawer.Title>Tu forma de estar.</Drawer.Title>
-                  <Drawer.Description>
-                    Pequeños ajustes para sentirte a gusto.
-                  </Drawer.Description>
-                  <div className="preference-row">
-                    <div>
-                      <strong>Vibración suave</strong>
-                      <span>
-                        {hasHaptics
-                          ? "Acompaña las etapas de la práctica"
-                          : "Este navegador no admite vibración"}
-                      </span>
-                    </div>
-                    <Switch
-                      aria-label="Vibración suave"
-                      isDisabled={!hasHaptics}
-                      isSelected={haptics}
-                      onValueChange={setVibration}
-                    />
-                  </div>
-                  {vibrationHelp()}
-                  <div className="preference-row">
-                    <div>
-                      <strong>Modo oscuro</strong>
-                      <span>Tonos cálidos para descansar la vista</span>
-                    </div>
-                    <Switch
-                      aria-label="Modo oscuro"
-                      isSelected={settings.dark}
-                      onValueChange={(dark) => setSettings((s) => ({ ...s, dark }))}
-                    />
-                  </div>
-                  <div className="preference-row">
-                    <div>
-                      <strong>Menos movimiento</strong>
-                      <span>
-                        {systemReduced
-                          ? "Activado por tu dispositivo"
-                          : "Una experiencia visual más quieta"}
-                      </span>
-                    </div>
-                    <Switch
-                      aria-label="Menos movimiento"
-                      isSelected={quiet}
-                      isDisabled={systemReduced}
-                      onValueChange={setReduced}
-                    />
-                  </div>
-                  {audioPanel()}
-                  <div className="offline-actions">
-                    <button
-                      className="secondary-action"
-                      disabled={downloading}
-                      onClick={() => void cacheMusic()}
+                  {downloadStatus && (
+                    <p
+                      className="rounded-medium bg-content3 p-3 text-sm text-foreground"
+                      role="status"
                     >
-                      <Download size={16} />
-                      {downloading
-                        ? "Descargando…"
-                        : "Guardar música sin conexión"}
-                    </button>
-                    <p className="small-copy">
-                      Cuatro grabaciones, aproximadamente 18 MB. La app sin
-                      conexión se activa en la versión de producción después de
-                      abrirla una vez.
+                      {downloadStatus}
                     </p>
-                    {downloadStatus && (
-                      <p className="inline-status" role="status">
-                        {downloadStatus}
+                  )}
+                </div>
+                <Accordion variant="splitted" className="px-0">
+                  <AccordionItem
+                    key="details"
+                    title={
+                      <span className="flex items-center gap-2 text-sm font-medium">
+                        Guía de voz de {selected.subtitle}
+                      </span>
+                    }
+                  >
+                    <div className="flex flex-col gap-3">
+                      <p className="text-xs leading-relaxed text-default-500">
+                        {narrator.description}. Narración de{" "}
+                        <Link href="https://elevenlabs.io" isExternal size="sm">
+                          {narrator.provider}
+                        </Link>{" "}
+                        incluida en la app. El reloj de la práctica comienza al
+                        terminar la introducción.
                       </p>
-                    )}
-                  </div>
-                  <details className="sound-details">
-                    <summary>Guía de voz de {selected.subtitle}</summary>
-                    <p className="small-copy">
-                      {narrator.description}. Narración de <a href="https://elevenlabs.io" target="_blank" rel="noreferrer">{narrator.provider}</a>{" "}
-                      incluida en la app. El reloj de la práctica comienza al
-                      terminar la introducción.
-                    </p>
-                    {!guide?.available && (
-                      <p className="inline-status">
-                        El guion está listo. La grabación de ElevenLabs todavía
-                        está pendiente de generación.
-                      </p>
-                    )}
-                    <details className="sound-details">
-                      <summary>Leer introducción</summary>
-                      <p className="small-copy">
-                        {scriptTexts[selected.id] ||
-                          "La introducción se está cargando."}
-                      </p>
-                    </details>
-                    {guide?.available && (
-                      <>
-                        <div className="preference-row">
-                          <strong>Reproducir guía</strong>
-                          <Switch
-                            aria-label="Reproducir guía de voz"
-                            isSelected={settings.voice}
-                            onValueChange={(voice) =>
-                              setSettings((s) => ({ ...s, voice }))
-                            }
-                          />
-                        </div>
-                        <label className="volume-label">
-                          Volumen de voz
-                          <input
-                            aria-label="Volumen de voz"
-                            type="range"
-                            min="0"
-                            max="1"
-                            step="0.05"
+                      {!guide?.available && (
+                        <p className="rounded-medium bg-content3 p-3 text-sm text-foreground">
+                          El guion está listo. La grabación de ElevenLabs
+                          todavía está pendiente de generación.
+                        </p>
+                      )}
+                      <Accordion variant="splitted" className="px-0">
+                        <AccordionItem
+                          key="details"
+                          title={
+                            <span className="flex items-center gap-2 text-sm font-medium">
+                              Leer introducción
+                            </span>
+                          }
+                        >
+                          <div className="flex flex-col gap-3">
+                            <p className="text-xs leading-relaxed text-default-500">
+                              {scriptTexts[selected.id] ||
+                                "La introducción se está cargando."}
+                            </p>
+                          </div>
+                        </AccordionItem>
+                      </Accordion>
+                      {guide?.available && (
+                        <>
+                          <div className="flex items-center justify-between gap-4 text-sm [&>div]:space-y-1 [&>div>span]:block [&>div>span]:text-xs [&>div>span]:text-default-500">
+                            <strong>Reproducir guía</strong>
+                            <Switch
+                              aria-label="Reproducir guía de voz"
+                              isSelected={settings.voice}
+                              onValueChange={(voice) =>
+                                setSettings((s) => ({ ...s, voice }))
+                              }
+                            />
+                          </div>
+                          <Slider
+                            label="Volumen de voz"
                             value={settings.voiceVolume}
-                            onChange={(e) =>
+                            minValue={0}
+                            maxValue={1}
+                            step={0.05}
+                            formatOptions={{ style: "percent" }}
+                            onChange={(volume) =>
                               setSettings((s) => ({
                                 ...s,
-                                voiceVolume: Number(e.target.value),
+                                voiceVolume: Number(volume),
                               }))
                             }
                           />
-                        </label>
-                      </>
-                    )}
-                  </details>
-                  {audioError && (
-                    <p className="inline-status" role="status">
-                      {audioError}
-                    </p>
-                  )}
-                  <button
-                    className="text-button"
-                    onClick={() => setDrawer("science")}
+                        </>
+                      )}
+                    </div>
+                  </AccordionItem>
+                </Accordion>
+                {audioError && (
+                  <p
+                    className="rounded-medium bg-content3 p-3 text-sm text-foreground"
+                    role="status"
                   >
-                    <BookOpen size={17} /> Prácticas y evidencia
-                  </button>
-                  <Button
-                    color="primary"
-                    radius="lg"
-                    className="primary-button"
-                    onPress={() => setDrawer(null)}
-                  >
-                    Listo <Check size={18} />
-                  </Button>
-                </>
-              )}
-              {drawer === "space" && (
-                <>
-                  <Drawer.Title>Tu pequeño espacio.</Drawer.Title>
-                  <Drawer.Description>
-                    Cada pausa cuenta. También las más pequeñas.
-                  </Drawer.Description>
-                  <div className="stats">
-                    <div>
-                      <strong>{history.length}</strong>
-                      <span>pausas completadas</span>
-                    </div>
-                    <div>
-                      <strong>
-                        {history.reduce((sum, item) => sum + item.minutes, 0)}
-                      </strong>
-                      <span>minutos para ti</span>
-                    </div>
-                  </div>
-                  <section className="progress-section">
-                    <h3>Tu objetivo semanal</h3>
-                    <div className="duration-options">
-                      {[3, 5, 7].map((goal) => (
-                        <button
-                          key={goal}
-                          aria-pressed={settings.goal === goal}
-                          className={settings.goal === goal ? "selected" : ""}
-                          onClick={() => setSettings((s) => ({ ...s, goal }))}
-                        >
-                          {goal} días
-                        </button>
-                      ))}
-                    </div>
-                    <p className="small-copy">
-                      Esta semana practicaste {weekCount} días. No hay rachas
-                      que perder.
-                    </p>
-                    <div className="mini-calendar">
-                      {week.map((date, i) => (
-                        <div
-                          key={date}
-                          className={activeDays.has(date) ? "done" : ""}
-                        >
-                          <span>{["L", "M", "M", "J", "V", "S", "D"][i]}</span>
-                          <strong>
-                            {activeDays.has(date) ? (
-                              <Check size={15} />
-                            ) : (
-                              Number(date.slice(-2))
-                            )}
-                          </strong>
-                        </div>
-                      ))}
-                    </div>
-                  </section>
-                  {paired.length > 0 && (
-                    <section className="progress-section">
-                      <h3>Tu tensión antes y después</h3>
-                      <div className="checkin-averages">
-                        <span>
-                          Antes <strong>{averageBefore.toFixed(1)}/10</strong>
-                        </span>
-                        <span>
-                          Después <strong>{averageAfter.toFixed(1)}/10</strong>
-                        </span>
-                      </div>
-                      <p className="small-copy">
-                        Promedio de {paired.length}{" "}
-                        {paired.length === 1
-                          ? "sesión con ambos registros"
-                          : "sesiones con ambos registros"}
-                        . Es una observación personal, no una medida clínica ni
-                        una prueba de eficacia.
-                      </p>
-                    </section>
-                  )}
-                  <details className="sound-details">
-                    <summary>
-                      <Bell size={17} /> Recordar mi pausa
-                    </summary>
-                    <div className="preference-row">
-                      <div>
-                        <strong>Recordatorio al abrir Brisa</strong>
-                        <span>
-                          Se muestra al volver después de la hora elegida
-                        </span>
-                      </div>
-                      <Switch
-                        aria-label="Activar recordatorio"
-                        isSelected={settings.reminderEnabled}
-                        onValueChange={(reminderEnabled) =>
-                          setSettings((s) => ({ ...s, reminderEnabled }))
-                        }
-                      />
-                    </div>
-                    <label className="time-input">
-                      Hora local
-                      <input
-                        type="time"
-                        aria-label="Hora del recordatorio"
-                        value={settings.reminder}
-                        onChange={(e) => {
-                          if (e.target.value)
-                            setSettings((s) => ({
-                              ...s,
-                              reminder: e.target.value,
-                            }));
-                        }}
-                      />
-                    </label>
-                    <button
-                      className="secondary-action"
-                      onClick={() =>
-                        downloadFile(
-                          "mi-pausa-brisa.ics",
-                          calendarFile(settings.reminder),
-                          "text/calendar",
-                        )
-                      }
-                    >
-                      <Download size={16} /> Añadir recordatorio diario al
-                      calendario
-                    </button>
-                    <p className="small-copy">
-                      Importa el archivo en tu calendario para recibir avisos
-                      incluso con Brisa cerrada. Los avisos dependen de los
-                      ajustes de tu calendario.
-                    </p>
-                  </details>
-                  <h3 className="history-title">Tus pausas recientes</h3>
-                  {history.length === 0 ? (
-                    <div className="empty-history">
-                      <Mascot small still={quiet} />
-                      <p>Tu primera pausa puede empezar hoy.</p>
-                    </div>
-                  ) : (
-                    <div className="history-list">
-                      {history.slice(0, 5).map((entry, i) => (
-                        <div key={`${entry.date}-${i}`}>
-                          <span>
-                            <strong>{entry.name}</strong>
-                            <small>
-                              {new Date(entry.date).toLocaleDateString(
-                                "es-PE",
-                                {
-                                  day: "numeric",
-                                  month: "short",
-                                },
-                              )}
-                            </small>
-                          </span>
-                          <span>{entry.minutes} min</span>
-                          {entry.before !== undefined &&
-                            entry.after !== undefined && (
-                              <small className="checkin-result">
-                                Tensión {entry.before} → {entry.after}
-                              </small>
-                            )}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                  <p className="drawer-footnote">
-                    Tu historial se guarda solo en este navegador.
+                    {audioError}
                   </p>
-                  <div className="privacy-actions">
-                    <button
-                      onClick={() =>
-                        downloadFile(
-                          "brisa-mis-datos.json",
-                          JSON.stringify({ history, settings }, null, 2),
-                          "application/json",
-                        )
-                      }
-                    >
-                      <Download size={16} /> Exportar mis datos
-                    </button>
-                    <button onClick={() => setDeleteConfirm(true)}>
-                      <Trash2 size={16} /> Borrar mis datos
-                    </button>
+                )}
+                <Button
+                  onPress={() => setDrawer("science")}
+                  variant="light"
+                  color="primary"
+                >
+                  <BookOpen size={17} /> Prácticas y evidencia
+                </Button>
+                <Button
+                  color="primary"
+                  radius="lg"
+                  className="primary-button"
+                  fullWidth
+                  size="lg"
+                  onPress={() => setDrawer(null)}
+                >
+                  Listo <Check size={18} />
+                </Button>
+              </>
+            )}
+            {drawer === "space" && (
+              <>
+                <p className="text-sm text-default-500">
+                  Cada pausa cuenta. También las más pequeñas.
+                </p>
+                <div className="grid grid-cols-2 gap-3 [&>div]:flex [&>div]:flex-col [&>div]:gap-1 [&_strong]:text-2xl [&_strong]:font-semibold [&_span]:text-xs [&_span]:text-default-500">
+                  <div>
+                    <strong>{history.length}</strong>
+                    <span>pausas completadas</span>
                   </div>
-                  {deleteConfirm && (
-                    <div className="delete-confirm" role="alert">
-                      <p>
-                        Se borrarán historial, preferencias y cualquier audio
-                        importado en versiones anteriores. Esta acción no se
-                        puede deshacer.
-                      </p>
-                      <button
-                        onClick={async () => {
-                          try {
-                            await clearLegacyVoiceData();
-                            localStorage.removeItem("brisa-reminder-day");
-                            setHistory([]);
-                            setSettings(defaults);
-                            voicePlayer.current?.pause();
-                            voicePlayer.current = null;
-                            setDeleteConfirm(false);
-                            setAudioError("");
-                          } catch {
-                            setStorageNote(
-                              "No se pudieron borrar todos los datos. Inténtalo de nuevo.",
-                            );
-                          }
-                        }}
+                  <div>
+                    <strong>
+                      {history.reduce((sum, item) => sum + item.minutes, 0)}
+                    </strong>
+                    <span>minutos para ti</span>
+                  </div>
+                </div>
+                <section className="space-y-3">
+                  <h3 className="text-base font-semibold">
+                    Tu objetivo semanal
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {[3, 5, 7].map((goal) => (
+                      <Button
+                        key={goal}
+                        aria-pressed={settings.goal === goal}
+                        onPress={() => setSettings((s) => ({ ...s, goal }))}
+                        color={settings.goal === goal ? "primary" : "default"}
+                        variant={settings.goal === goal ? "solid" : "flat"}
                       >
-                        Sí, borrar datos
-                      </button>
-                      <button onClick={() => setDeleteConfirm(false)}>
-                        Cancelar
-                      </button>
-                    </div>
-                  )}
-                  {storageNote && (
-                    <p role="status" className="inline-status">
-                      {storageNote}
-                    </p>
-                  )}
-                  <Button
-                    color="primary"
-                    radius="lg"
-                    className="primary-button"
-                    onPress={() => {
-                      setDrawer(null);
-                      go("practices");
-                    }}
-                  >
-                    Encontrar una práctica <ChevronRight size={18} />
-                  </Button>
-                </>
-              )}
-              {drawer === "science" && (
-                <>
-                  <Drawer.Title>Prácticas con contexto</Drawer.Title>
-                  <Drawer.Description>
-                    Herramientas de bienestar para adultos. Cada persona puede
-                    responder de forma distinta.
-                  </Drawer.Description>
-                  <div className="science-content">
-                    <h3>Qué respalda la investigación</h3>
-                    <p>
-                      Mindfulness y las técnicas de relajación pueden ayudar con
-                      síntomas de estrés y ansiedad. La calidad y el alcance de
-                      la evidencia varían; esta app no diagnostica ni reemplaza
-                      atención profesional.
-                    </p>
-                    <a
-                      href="https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Mindfulness: eficacia y seguridad · NCCIH
-                    </a>
-                    <a
-                      href="https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Respiración y relajación muscular · NCCIH
-                    </a>
-                    <h3>Suspiro cíclico</h3>
-                    <p>
-                      Balban et al. (2023) estudiaron cinco minutos diarios
-                      durante un mes. Las sesiones breves de Brisa son
-                      adaptaciones, no una reproducción de ese protocolo.
-                    </p>
-                    <a
-                      href="https://doi.org/10.1016/j.xcrm.2022.100895"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Leer el estudio original
-                    </a>
-                    <h3>4–7–8 y grounding</h3>
-                    <p>
-                      La evidencia específica es más limitada. Las retenciones
-                      son opcionales y el grounding se ofrece como orientación
-                      al entorno, no como tratamiento de una crisis.
-                    </p>
-                    <h3>Cuida tu comodidad</h3>
-                    <p>
-                      Practica sentado/a o en un lugar seguro, nunca al conducir
-                      ni dentro del agua. Si aparece mareo o más malestar,
-                      vuelve a respirar naturalmente y detén la práctica. Para
-                      síntomas persistentes o intensos, busca apoyo profesional;
-                      ante peligro inmediato, contacta a los servicios de
-                      emergencia de tu localidad.
-                    </p>
-                    <h3>Música y créditos</h3>
-                    {tracks
-                      .filter((t) => t.id !== "off")
-                      .map((t) => (
-                        <a
-                          key={t.id}
-                          href={t.source}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {t.name} — {t.author} · CC0
-                        </a>
-                      ))}
-                    <p>
-                      El audio de fondo es opcional. Elige silencio si te ayuda
-                      a concentrarte.
-                    </p>
+                        {goal} días
+                      </Button>
+                    ))}
                   </div>
-                  <button
-                    className="secondary-action"
-                    onClick={() => setDrawer("settings")}
+                  <p className="text-xs leading-relaxed text-default-500">
+                    Esta semana practicaste {weekCount} días. No hay rachas que
+                    perder.
+                  </p>
+                  <div className="grid grid-cols-7 gap-1 text-center text-xs [&>div]:flex [&>div]:flex-col [&>div]:items-center [&>div]:gap-2 [&_span]:text-default-500">
+                    {week.map((date, i) => (
+                      <div
+                        key={date}
+                        className={activeDays.has(date) ? "done" : ""}
+                      >
+                        <span>{["L", "M", "M", "J", "V", "S", "D"][i]}</span>
+                        <strong>
+                          {activeDays.has(date) ? (
+                            <Check size={15} />
+                          ) : (
+                            Number(date.slice(-2))
+                          )}
+                        </strong>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+                {paired.length > 0 && (
+                  <section className="space-y-3">
+                    <h3 className="text-base font-semibold">
+                      Tu tensión antes y después
+                    </h3>
+                    <div className="flex flex-wrap gap-4 rounded-medium bg-content3 p-3 text-sm">
+                      <span>
+                        Antes <strong>{averageBefore.toFixed(1)}/10</strong>
+                      </span>
+                      <span>
+                        Después <strong>{averageAfter.toFixed(1)}/10</strong>
+                      </span>
+                    </div>
+                    <p className="text-xs leading-relaxed text-default-500">
+                      Promedio de {paired.length}{" "}
+                      {paired.length === 1
+                        ? "sesión con ambos registros"
+                        : "sesiones con ambos registros"}
+                      . Es una observación personal, no una medida clínica ni
+                      una prueba de eficacia.
+                    </p>
+                  </section>
+                )}
+                <Accordion variant="splitted" className="px-0">
+                  <AccordionItem
+                    key="details"
+                    title={
+                      <span className="flex items-center gap-2 text-sm font-medium">
+                        <Bell size={17} /> Recordar mi pausa
+                      </span>
+                    }
                   >
-                    Volver a ajustes
-                  </button>
-                </>
-              )}
-            </div>
-            <span className="swipe-hint">
-              <ArrowDown size={12} /> Desliza para cerrar
-            </span>
-          </Drawer.Content>
-        </Drawer.Portal>
-      </Drawer.Root>
+                    <div className="flex flex-col gap-3">
+                      <div className="flex items-center justify-between gap-4 text-sm [&>div]:space-y-1 [&>div>span]:block [&>div>span]:text-xs [&>div>span]:text-default-500">
+                        <div>
+                          <strong>Recordatorio al abrir Brisa</strong>
+                          <span>
+                            Se muestra al volver después de la hora elegida
+                          </span>
+                        </div>
+                        <Switch
+                          aria-label="Activar recordatorio"
+                          isSelected={settings.reminderEnabled}
+                          onValueChange={(reminderEnabled) =>
+                            setSettings((s) => ({ ...s, reminderEnabled }))
+                          }
+                        />
+                      </div>
+                      <div>
+                        <Input
+                          label="Hora del recordatorio"
+                          type="time"
+                          value={settings.reminder}
+                          onChange={(e) => {
+                            if (e.target.value)
+                              setSettings((s) => ({
+                                ...s,
+                                reminder: e.target.value,
+                              }));
+                          }}
+                        />
+                      </div>
+                      <Button
+                        className="h-auto min-h-10 max-w-full whitespace-normal py-2"
+                        onPress={() =>
+                          downloadFile(
+                            "mi-pausa-brisa.ics",
+                            calendarFile(settings.reminder),
+                            "text/calendar",
+                          )
+                        }
+                        variant="light"
+                        color="primary"
+                      >
+                        <Download size={16} /> Añadir recordatorio diario al
+                        calendario
+                      </Button>
+                      <p className="text-xs leading-relaxed text-default-500">
+                        Importa el archivo en tu calendario para recibir avisos
+                        incluso con Brisa cerrada. Los avisos dependen de los
+                        ajustes de tu calendario.
+                      </p>
+                    </div>
+                  </AccordionItem>
+                </Accordion>
+                <h3 className="text-lg font-semibold">Tus pausas recientes</h3>
+                {history.length === 0 ? (
+                  <div className="flex flex-col items-center gap-2 text-center">
+                    <div className="w-28">
+                      <Mascot small still={quiet} />
+                    </div>
+                    <p>Tu primera pausa puede empezar hoy.</p>
+                  </div>
+                ) : (
+                  <div className="divide-y divide-divider [&>div]:flex [&>div]:flex-wrap [&>div]:items-center [&>div]:justify-between [&>div]:gap-2 [&>div]:py-3 [&_small]:text-xs [&_small]:text-default-500 [&_strong]:block [&_strong]:text-sm">
+                    {history.slice(0, 5).map((entry, i) => (
+                      <div key={`${entry.date}-${i}`}>
+                        <span>
+                          <strong>{entry.name}</strong>
+                          <small>
+                            {new Date(entry.date).toLocaleDateString("es-PE", {
+                              day: "numeric",
+                              month: "short",
+                            })}
+                          </small>
+                        </span>
+                        <span>{entry.minutes} min</span>
+                        {entry.before !== undefined &&
+                          entry.after !== undefined && (
+                            <small className="w-full">
+                              Tensión {entry.before} → {entry.after}
+                            </small>
+                          )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <p className="text-xs text-default-500">
+                  Tu historial se guarda solo en este navegador.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    onPress={() =>
+                      downloadFile(
+                        "brisa-mis-datos.json",
+                        JSON.stringify({ history, settings }, null, 2),
+                        "application/json",
+                      )
+                    }
+                    variant="light"
+                    color="primary"
+                  >
+                    <Download size={16} /> Exportar mis datos
+                  </Button>
+                  <Button
+                    onPress={() => setDeleteConfirm(true)}
+                    variant="light"
+                    color="primary"
+                  >
+                    <Trash2 size={16} /> Borrar mis datos
+                  </Button>
+                </div>
+                {deleteConfirm && (
+                  <div
+                    className="space-y-3 rounded-medium bg-danger-50 p-3 text-sm"
+                    role="alert"
+                  >
+                    <p>
+                      Se borrarán historial, preferencias y cualquier audio
+                      importado en versiones anteriores. Esta acción no se puede
+                      deshacer.
+                    </p>
+                    <Button
+                      onPress={async () => {
+                        try {
+                          await clearLegacyVoiceData();
+                          localStorage.removeItem("brisa-reminder-day");
+                          setHistory([]);
+                          setSettings(defaults);
+                          voicePlayer.current?.pause();
+                          voicePlayer.current = null;
+                          setDeleteConfirm(false);
+                          setAudioError("");
+                        } catch {
+                          setStorageNote(
+                            "No se pudieron borrar todos los datos. Inténtalo de nuevo.",
+                          );
+                        }
+                      }}
+                      variant="light"
+                      color="primary"
+                    >
+                      Sí, borrar datos
+                    </Button>
+                    <Button
+                      onPress={() => setDeleteConfirm(false)}
+                      variant="light"
+                      color="primary"
+                    >
+                      Cancelar
+                    </Button>
+                  </div>
+                )}
+                {storageNote && (
+                  <p
+                    role="status"
+                    className="rounded-medium bg-content3 p-3 text-sm text-foreground"
+                  >
+                    {storageNote}
+                  </p>
+                )}
+                <Button
+                  color="primary"
+                  radius="lg"
+                  className="primary-button"
+                  fullWidth
+                  size="lg"
+                  onPress={() => {
+                    setDrawer(null);
+                    go("practices");
+                  }}
+                >
+                  Encontrar una práctica <ChevronRight size={18} />
+                </Button>
+              </>
+            )}
+            {drawer === "science" && (
+              <>
+                <p className="text-sm text-default-500">
+                  Herramientas de bienestar para adultos. Cada persona puede
+                  responder de forma distinta.
+                </p>
+                <div className="space-y-3 text-sm leading-relaxed [&_h3]:font-semibold [&_p]:text-default-600 [&_a]:block [&_a]:text-primary">
+                  <h3 className="text-base font-semibold">
+                    Qué respalda la investigación
+                  </h3>
+                  <p>
+                    Mindfulness y las técnicas de relajación pueden ayudar con
+                    síntomas de estrés y ansiedad. La calidad y el alcance de la
+                    evidencia varían; esta app no diagnostica ni reemplaza
+                    atención profesional.
+                  </p>
+                  <a
+                    href="https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Mindfulness: eficacia y seguridad · NCCIH
+                  </a>
+                  <a
+                    href="https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Respiración y relajación muscular · NCCIH
+                  </a>
+                  <h3 className="text-base font-semibold">Suspiro cíclico</h3>
+                  <p>
+                    Balban et al. (2023) estudiaron cinco minutos diarios
+                    durante un mes. Las sesiones breves de Brisa son
+                    adaptaciones, no una reproducción de ese protocolo.
+                  </p>
+                  <a
+                    href="https://doi.org/10.1016/j.xcrm.2022.100895"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Leer el estudio original
+                  </a>
+                  <h3 className="text-base font-semibold">4–7–8 y grounding</h3>
+                  <p>
+                    La evidencia específica es más limitada. Las retenciones son
+                    opcionales y el grounding se ofrece como orientación al
+                    entorno, no como tratamiento de una crisis.
+                  </p>
+                  <h3 className="text-base font-semibold">
+                    Cuida tu comodidad
+                  </h3>
+                  <p>
+                    Practica sentado/a o en un lugar seguro, nunca al conducir
+                    ni dentro del agua. Si aparece mareo o más malestar, vuelve
+                    a respirar naturalmente y detén la práctica. Para síntomas
+                    persistentes o intensos, busca apoyo profesional; ante
+                    peligro inmediato, contacta a los servicios de emergencia de
+                    tu localidad.
+                  </p>
+                  <h3 className="text-base font-semibold">Música y créditos</h3>
+                  {tracks
+                    .filter((t) => t.id !== "off")
+                    .map((t) => (
+                      <a
+                        key={t.id}
+                        href={t.source}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {t.name} — {t.author} · CC0
+                      </a>
+                    ))}
+                  <p>
+                    El audio de fondo es opcional. Elige silencio si te ayuda a
+                    concentrarte.
+                  </p>
+                </div>
+                <Button
+                  className="h-auto min-h-10 max-w-full whitespace-normal py-2"
+                  onPress={() => setDrawer("settings")}
+                  variant="light"
+                  color="primary"
+                >
+                  Volver a ajustes
+                </Button>
+              </>
+            )}
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
     </div>
   );
 }
