@@ -12,6 +12,12 @@ await page.getByRole('button',{name:'Cerrar panel'}).click(); await page.getByRo
 await context.setOffline(true);
 await page.reload();
 await page.getByRole('heading',{name:'Baja el ritmo.'}).waitFor();
+const fonts = await page.evaluate(async () => {
+  await document.fonts.ready;
+  return [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family);
+});
+assert.ok(fonts.some(font => font.includes('Lora Variable')), 'Lora should load offline');
+assert.ok(fonts.some(font => font.includes('DM Sans Variable')), 'DM Sans should load offline');
 const media = await page.evaluate(async () => { const response = await fetch('/audio/chills.mp3', {headers:{Range:'bytes=0-1023'}}); return {status:response.status,size:(await response.arrayBuffer()).byteLength, range:response.headers.get('content-range')}; });
 assert.equal(media.status,206); assert.equal(media.size,1024); assert.ok(media.range.startsWith('bytes 0-1023/'));
 const voices = await page.evaluate(async () => Promise.all(['sigh','box','slow','body','478','ground','muscle','mindful','kind'].map(async id => {

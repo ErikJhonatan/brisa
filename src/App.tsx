@@ -639,19 +639,22 @@ export default function App() {
         key={practice.id}
         isPressable
         fullWidth
-        shadow="sm"
+        shadow="none"
+        radius="none"
         onPress={() => choose(practice)}
-        className="practice-card"
+        className="practice-card bg-transparent"
       >
-        <CardBody className="flex-row items-center gap-3">
+        <CardBody className="flex-row items-center gap-4 px-0 py-5 sm:py-6">
           <div
-            className={`flex size-12 shrink-0 items-center justify-center rounded-large text-primary sm:size-16 ${practice.tone === "peach" ? "bg-content2" : "bg-content3"}`}
+            className={`flex h-16 w-12 shrink-0 items-center justify-center rounded-medium text-primary sm:h-20 sm:w-16 ${practice.tone === "peach" ? "bg-secondary-200 text-secondary-700" : practice.tone === "sand" ? "bg-content2" : "bg-content3"}`}
           >
             <Icon size={26} strokeWidth={1.5} />
           </div>
-          <div className="practice-copy min-w-0 flex-1 space-y-1 text-left">
+          <div className="practice-copy min-w-0 flex-1 space-y-1.5 text-left">
             <p className="text-xs text-default-500">{practice.subtitle}</p>
-            <h3 className="text-base font-medium">{practice.name}</h3>
+            <h3 className="text-[17px] font-medium tracking-tight">
+              {practice.name}
+            </h3>
             {settings.favorites.includes(practice.id) && (
               <Chip
                 size="sm"
@@ -663,13 +666,18 @@ export default function App() {
               </Chip>
             )}
             {!compact && (
-              <p className="text-sm text-default-500">{practice.description}</p>
+              <p className="text-sm leading-relaxed text-default-500">
+                {practice.description}
+              </p>
             )}
             <p className="flex flex-wrap items-center gap-1 text-xs text-default-500">
               <Clock3 size={13} /> {practice.minutes} min · {practice.category}
             </p>
           </div>
-          <ArrowRight size={18} className="shrink-0 text-primary" />
+          <ArrowRight
+            size={18}
+            className="hidden shrink-0 text-primary min-[360px]:block"
+          />
         </CardBody>
       </Card>
     );
@@ -678,15 +686,15 @@ export default function App() {
   return (
     <div
       ref={root}
-      className="mx-auto min-h-dvh w-full max-w-3xl bg-background text-foreground pb-28"
+      className="mx-auto min-h-dvh w-full max-w-[744px] bg-background text-foreground pb-28"
     >
       <a href="#main" className="sr-only focus:not-sr-only">
         Ir al contenido
       </a>
       {page !== "session" && (
-        <header className="flex items-center justify-between px-5 py-5 sm:px-8">
+        <header className="flex h-[88px] items-center justify-between px-6 sm:h-24 sm:px-8">
           <Button
-            className="flex items-center gap-2 text-xl font-semibold"
+            className="flex items-center gap-2 font-serif text-[30px] font-medium tracking-tight text-primary"
             aria-label="Brisa, inicio"
             onPress={() => go("home")}
             variant="light"
@@ -709,7 +717,7 @@ export default function App() {
       )}
       <main id="main" tabIndex={-1} className="outline-none">
         {page === "home" && (
-          <div className="flex flex-col gap-7 px-5 pt-4 sm:px-8">
+          <div className="flex flex-col gap-8 px-6 pt-4 sm:px-8 sm:pt-7">
             {reminderDue && (
               <div
                 className="flex items-center gap-2 rounded-medium bg-content3 p-3 text-sm"
@@ -727,19 +735,21 @@ export default function App() {
                 </Button>
               </div>
             )}
-            <section className="order-1 space-y-3">
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            <section className="order-1 space-y-4">
+              <h1 className="font-serif text-[38px] font-medium leading-[1.2] tracking-tight sm:text-[46px]">
                 Baja el ritmo.
                 <br />
                 Vuelve a ti.
               </h1>
-              <p className="text-sm text-default-500">
+              <p className="max-w-[32ch] text-[15px] leading-relaxed text-default-500">
                 Una pausa breve puede ser un buen comienzo.
               </p>
             </section>
             <section className="order-4 space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-xl font-semibold">Tu semana, a tu ritmo</h2>
+                <h2 className="text-lg font-medium tracking-tight">
+                  Tu semana, a tu ritmo
+                </h2>
                 <Button
                   onPress={() => setDrawer("space")}
                   variant="light"
@@ -749,16 +759,16 @@ export default function App() {
                   {weekCount}/{settings.goal} días
                 </Button>
               </div>
-              <div className="grid grid-cols-7 gap-1">
+              <div className="grid grid-cols-7 gap-2">
                 {["L", "M", "M", "J", "V", "S", "D"].map((day, i) => (
                   <Button
                     key={i}
                     aria-label={`Día ${i + 1}: ${practices.find((p) => p.id === plan[i])?.name}`}
                     onPress={() => setPlanDay(i)}
                     color={planDay === i ? "primary" : "default"}
-                    variant={planDay === i ? "solid" : "flat"}
+                    variant={planDay === i ? "flat" : "bordered"}
                     size="sm"
-                    className="min-w-0 h-16 flex-col gap-1 px-1"
+                    className="h-[60px] min-w-0 flex-col gap-1 px-1"
                   >
                     <span>{day}</span>
                     <span>
@@ -786,23 +796,36 @@ export default function App() {
                 <Play size={18} />
               </Button>
             </section>
-            <Card className="hero-card order-2 bg-content2" shadow="none">
-              <CardBody className="grid gap-1 p-2 sm:grid-cols-2 sm:items-center">
-                <div className="flex items-center justify-center p-4 sm:order-2">
-                  <div className="w-56 max-w-full">
+            <Card
+              className="hero-card order-2 rounded-[24px] bg-content2"
+              shadow="none"
+            >
+              <CardBody className="grid gap-0 p-0 sm:min-h-[300px] sm:grid-cols-2 sm:items-center">
+                <div className="relative flex h-[195px] items-center justify-center overflow-hidden sm:order-2 sm:h-[300px]">
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-[9%] top-[30%] h-4 w-12 rounded-[50%] bg-background/60"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-[10%] top-[43%] h-3 w-8 rounded-[50%] bg-background/60"
+                  />
+                  <div className="relative w-56 max-w-full sm:w-[270px]">
                     <Mascot still={quiet} />
                   </div>
                 </div>
-                <div className="flex flex-col items-start gap-3 p-5 sm:order-1">
-                  <h2 className="text-xl font-semibold">Respira conmigo</h2>
-                  <p className="text-sm text-default-500">
+                <div className="flex flex-col items-start gap-3 px-6 pb-6 pt-2 sm:order-1 sm:p-8">
+                  <h2 className="text-[25px] font-medium tracking-tight">
+                    Respira conmigo
+                  </h2>
+                  <p className="text-[15px] leading-relaxed text-default-500">
                     Prueba el suspiro cíclico.
                     <br />
                     Yo te acompaño.
                   </p>
                   <Button
                     color="primary"
-                    className="primary-button"
+                    className="primary-button mt-3 h-14 font-medium"
                     fullWidth
                     size="lg"
                     radius="lg"
@@ -810,7 +833,7 @@ export default function App() {
                   >
                     Comenzar 1 minuto <Play size={16} fill="currentColor" />
                   </Button>
-                  <span className="text-xs text-default-500">
+                  <span className="text-xs leading-relaxed text-default-500">
                     Puedes ajustar la duración antes de empezar.
                   </span>
                 </div>
@@ -818,7 +841,9 @@ export default function App() {
             </Card>
             <section className="order-3 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-xl font-semibold">¿Qué necesitas hoy?</h2>
+                <h2 className="text-lg font-medium tracking-tight">
+                  ¿Qué necesitas hoy?
+                </h2>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {[
@@ -849,9 +874,13 @@ export default function App() {
                     }}
                     color="primary"
                     variant="flat"
-                    className="h-14 min-w-0 flex-col gap-1 px-1 text-xs sm:flex-row sm:text-sm"
+                    className="h-14 min-w-0 gap-1 px-1 text-xs sm:h-16 sm:gap-2 sm:text-sm"
                   >
-                    <item.icon size={25} strokeWidth={1.5} />
+                    <item.icon
+                      size={19}
+                      strokeWidth={1.5}
+                      className="shrink-0"
+                    />
                     <span>{item.text}</span>
                   </Button>
                 ))}
@@ -860,7 +889,9 @@ export default function App() {
             <section className="order-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-xl font-semibold">Más prácticas</h2>
+                  <h2 className="text-lg font-medium tracking-tight">
+                    Más prácticas
+                  </h2>
                 </div>
                 <Button
                   onPress={() => {
@@ -873,7 +904,7 @@ export default function App() {
                   Ver todas
                 </Button>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid divide-y divide-divider sm:grid-cols-2 sm:divide-y-0 sm:gap-6">
                 {recommendations.map((p) => practiceCard(p, true))}
               </div>
             </section>
@@ -881,9 +912,9 @@ export default function App() {
         )}
 
         {page === "practices" && (
-          <div className="flex flex-col gap-6 px-5 pt-4 sm:px-8">
+          <div className="flex flex-col gap-6 px-6 pt-4 sm:px-8 sm:pt-7">
             <section className="space-y-3">
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              <h1 className="font-serif text-[36px] font-medium leading-tight tracking-tight sm:text-[40px]">
                 Prácticas
               </h1>
               <p className="text-sm text-default-500">
@@ -903,15 +934,15 @@ export default function App() {
                     aria-pressed={filter === value}
                     onPress={() => setFilter(value)}
                     color={filter === value ? "primary" : "default"}
-                    variant={filter === value ? "solid" : "flat"}
-                    size="sm"
+                    variant={filter === value ? "solid" : "bordered"}
+                    size="md"
                   >
                     {value}
                   </Button>
                 ),
               )}
             </div>
-            <div className="grid gap-3">
+            <div className="grid divide-y divide-divider">
               {practices
                 .filter(
                   (p) =>
@@ -932,7 +963,7 @@ export default function App() {
         )}
 
         {page === "session" && (
-          <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-5 py-4 text-center">
+          <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-6 py-4 text-center">
             <header className="flex w-full items-center justify-between">
               <Button
                 isIconOnly
@@ -943,7 +974,7 @@ export default function App() {
               >
                 <ArrowLeft size={22} />
               </Button>
-              <span className="flex items-center gap-2 text-xl font-semibold">
+              <span className="flex items-center gap-2 font-serif text-[26px] font-medium tracking-tight text-primary">
                 <Flower2 size={23} />
                 brisa
               </span>
@@ -974,7 +1005,7 @@ export default function App() {
                 <div className="w-56 max-w-full">
                   <Mascot still={quiet} />
                 </div>
-                <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                <h1 className="font-serif text-[30px] font-medium leading-tight tracking-tight sm:text-[34px]">
                   Gracias por
                   <br />
                   volver a ti.
@@ -1048,19 +1079,19 @@ export default function App() {
             ) : (
               <>
                 <div className="session-title mt-4 space-y-1">
-                  <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                  <h1 className="font-serif text-[30px] font-medium leading-tight tracking-tight sm:text-[34px]">
                     {selected.name}
                   </h1>
                   <p className="text-sm text-default-500">
                     {selected.subtitle}
                   </p>
                 </div>
-                <div className="relative flex h-72 w-full items-center justify-center">
+                <div className="relative flex h-[300px] w-full items-center justify-center">
                   <div className="absolute size-72 rounded-full border border-divider" />
                   <div className="absolute size-60 rounded-full border border-default-200" />
                   <div
                     ref={orb}
-                    className="relative flex size-48 items-center justify-center rounded-full bg-content2"
+                    className="relative flex size-48 items-center justify-center rounded-full bg-secondary-200"
                   >
                     <div className="w-44">
                       <Mascot small still={true} />
@@ -1072,14 +1103,14 @@ export default function App() {
                   aria-live="polite"
                   aria-atomic="true"
                 >
-                  <h2 className="text-xl font-semibold">
+                  <h2 className="font-serif text-[26px] font-medium leading-tight text-primary">
                     {narrating
                       ? "Primero, te acompaño"
                       : running
                         ? phase.label
                         : "A tu ritmo"}
                   </h2>
-                  <p>
+                  <p className="text-sm leading-relaxed text-default-500">
                     {narrating
                       ? "El reloj comenzará cuando termine la voz."
                       : running
@@ -1253,15 +1284,15 @@ export default function App() {
       </main>
       {page !== "session" && (
         <nav
-          className="fixed inset-x-0 bottom-0 z-20 mx-auto flex w-full max-w-3xl items-center gap-2 border-t border-divider bg-background p-3"
+          className="fixed inset-x-0 bottom-0 z-20 mx-auto flex w-full max-w-[680px] items-center gap-2 border-t border-divider bg-background p-3 pb-[max(12px,env(safe-area-inset-bottom))] sm:bottom-4 sm:rounded-large sm:border sm:shadow-sm"
           aria-label="Navegación principal"
         >
           <Button
             aria-current={page === "home" ? "page" : undefined}
             onPress={() => go("home")}
             color={page === "home" ? "primary" : "default"}
-            variant={page === "home" ? "solid" : "flat"}
-            className="flex-1 h-14 min-w-0 flex-col gap-1"
+            variant={page === "home" ? "flat" : "light"}
+            className="h-14 min-w-0 flex-1 flex-col gap-1 text-xs sm:flex-row sm:gap-2"
           >
             <Home size={21} />
             <span>Inicio</span>
@@ -1270,8 +1301,8 @@ export default function App() {
             aria-current={page === "practices" ? "page" : undefined}
             onPress={() => go("practices")}
             color={page === "practices" ? "primary" : "default"}
-            variant={page === "practices" ? "solid" : "flat"}
-            className="flex-1 h-14 min-w-0 flex-col gap-1"
+            variant={page === "practices" ? "flat" : "light"}
+            className="h-14 min-w-0 flex-1 flex-col gap-1 text-xs sm:flex-row sm:gap-2"
           >
             <Flower2 size={22} />
             <span>Prácticas</span>
@@ -1280,7 +1311,7 @@ export default function App() {
             onPress={() => setDrawer("space")}
             variant="light"
             color="primary"
-            className="flex-1 h-14 min-w-0 flex-col gap-1"
+            className="h-14 min-w-0 flex-1 flex-col gap-1 text-xs sm:flex-row sm:gap-2"
           >
             <Heart size={21} />
             <span>Mi espacio</span>
@@ -1299,13 +1330,13 @@ export default function App() {
         disableAnimation={quiet}
         hideCloseButton
         classNames={{
-          base: "mx-auto max-w-[520px] max-h-[85dvh] sm:mx-auto sm:bottom-4 sm:rounded-large",
+          base: "mx-auto max-w-[520px] max-h-[85dvh] bg-background sm:mx-auto sm:bottom-4 sm:rounded-[24px]",
           body: "drawer-scroll gap-5 [&>*]:shrink-0",
         }}
       >
         <DrawerContent>
-          <DrawerHeader className="flex items-center justify-between gap-3">
-            <h2 className="text-xl font-semibold">
+          <DrawerHeader className="flex items-center justify-between gap-3 pb-2 pt-5">
+            <h2 className="font-serif text-2xl font-medium leading-tight tracking-tight">
               {drawer === "practice"
                 ? selected.name
                 : drawer === "settings"
@@ -1323,7 +1354,7 @@ export default function App() {
               <X size={20} />
             </Button>
           </DrawerHeader>
-          <DrawerBody className="pb-6">
+          <DrawerBody className="pb-6 text-sm leading-relaxed">
             {drawer === "practice" && (
               <>
                 <span className="flex size-14 items-center justify-center rounded-large bg-content3 text-primary">

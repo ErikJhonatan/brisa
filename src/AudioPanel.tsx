@@ -18,7 +18,7 @@ export default function AudioPanel({
   const track = tracks.find((item) => item.id === value.track);
   return (
     <section className="flex flex-col gap-4" aria-label="Sonido y música">
-      <h3 className="flex items-center gap-2 text-lg font-semibold">
+      <h3 className="flex items-center gap-2 text-lg font-medium tracking-tight">
         <Headphones size={19} /> Tu ambiente
       </h3>
       <div
@@ -34,9 +34,13 @@ export default function AudioPanel({
             shadow="none"
             onPress={() => onChange({ ...value, track: item.id })}
             aria-pressed={value.track === item.id}
-            className={value.track === item.id ? "bg-content3" : "bg-content1"}
+            className={
+              value.track === item.id
+                ? "border border-primary/50 bg-content3"
+                : "border border-divider bg-transparent"
+            }
           >
-            <CardBody className="flex-row items-center gap-3 text-left">
+            <CardBody className="flex-row items-center gap-3 p-3 text-left">
               <div
                 className="flex size-10 shrink-0 items-center justify-center rounded-medium bg-default-100 text-primary"
                 aria-hidden="true"

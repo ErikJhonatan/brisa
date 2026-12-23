@@ -8,16 +8,24 @@ export default {
     "./src/**/*.{ts,tsx}",
     "./node_modules/@heroui/**/theme/dist/**/*.{js,ts,jsx,tsx}",
   ],
-  theme: { extend: {} },
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ["DM Sans Variable", "system-ui", "sans-serif"],
+        serif: ["Lora Variable", "Georgia", "serif"],
+      },
+    },
+  },
   plugins: [
     heroui({
+      layout: { radius: { small: "10px", medium: "14px", large: "20px" } },
       themes: {
         light: {
           colors: {
             background: "#FFF8F3",
             foreground: "#382B43",
             content1: "#FFFFFF",
-            content2: "#FFE1CC",
+            content2: "#F9E5D8",
             content3: "#F0E5F8",
             content4: "#E6D5F2",
             divider: "#E9DDE5",
@@ -66,7 +74,7 @@ export default {
             background: "#211925",
             foreground: "#F4EBF4",
             content1: "#2C2231",
-            content2: "#462F38",
+            content2: "#382A3D",
             content3: "#372A45",
             content4: "#493558",
             divider: "#48384E",

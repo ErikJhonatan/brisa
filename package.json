@@ -15,6 +15,8 @@
     "test:offline": "node scripts/check-offline.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/lora": "^5.3.1",
     "@heroui/react": "^2.8.5",
     "@number-flow/react": "^0.5.10",
     "animejs": "^4.5.0",

@@ -13,9 +13,11 @@ export default defineConfig({
           "/favicon.svg",
           "/manifest.webmanifest",
           "/voices/scripts.json",
-          ...readdirSync(new URL('./public/voices/', import.meta.url)).filter(name => name.endsWith('.mp3')).map(name => '/voices/' + name),
+          ...readdirSync(new URL("./public/voices/", import.meta.url))
+            .filter((name) => name.endsWith(".mp3"))
+            .map((name) => "/voices/" + name),
           ...Object.keys(bundle)
-            .filter((path) => /\.(css|js)$/.test(path))
+            .filter((path) => /\.(css|js|woff2)$/.test(path))
             .map((path) => "/" + path),
         ];
         const source = readFileSync(
