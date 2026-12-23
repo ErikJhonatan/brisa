@@ -9,6 +9,16 @@ page.on('pageerror', error => errors.push(error.message));
 await mkdir('test-results', { recursive: true });
 await page.goto('http://localhost:5174');
 await page.getByRole('heading', { name: 'Baja el ritmo.' }).waitFor();
+assert.equal(await page.locator('.primary-button').first().evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(117, 88, 150)', 'HeroUI primary button must match the lavender theme');
+await page.getByRole('button', {name:'Abrir ajustes'}).click();
+await page.getByRole('switch', {name:'Modo oscuro',exact:true}).check();
+await page.getByRole('button', {name:'Cerrar panel'}).click();
+await page.getByRole('dialog').waitFor({state:'hidden'});
+assert.equal(await page.locator('.primary-button').first().evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(203, 176, 230)', 'HeroUI primary button must match the dark theme');
+await page.getByRole('button', {name:'Abrir ajustes'}).click();
+await page.getByRole('switch', {name:'Modo oscuro',exact:true}).uncheck();
+await page.getByRole('button', {name:'Cerrar panel'}).click();
+await page.getByRole('dialog').waitFor({state:'hidden'});
 await page.waitForTimeout(900);
 await page.screenshot({ path: 'test-results/home-mobile.png', fullPage: true });
 for (const width of [320, 390, 768, 1280]) {
