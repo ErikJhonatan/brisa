@@ -1299,7 +1299,7 @@ export default function App() {
         disableAnimation={quiet}
         hideCloseButton
         classNames={{
-          base: "mx-auto max-h-[92dvh]",
+          base: "mx-auto max-w-[520px] max-h-[85dvh] sm:mx-auto sm:bottom-4 sm:rounded-large",
           body: "drawer-scroll gap-5 [&>*]:shrink-0",
         }}
       >
