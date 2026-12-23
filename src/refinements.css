@@ -8,12 +8,12 @@
   --radius-control: 16px;
   --radius-surface: 24px;
 }
-::selection { background: var(--tone-e4ebe3, #e4ebe3); color: var(--tone-292f2b, #292f2b); }
+::selection { background: var(--selected); color: var(--ink); }
 .header { height: 88px; }
 .wordmark > span { display: none; }
 .greeting h1 { font-size: clamp(36px, 9.5vw, 46px); letter-spacing: -.03em; margin: 8px 0 12px; }
 .greeting > p { max-width: 31ch; }
-.hero-card { border: 0; background: var(--tone-f1e7d9, #f1e7d9); margin-top: 24px; border-radius: var(--radius-surface); }
+.hero-card { border: 0; background: var(--hero); margin-top: 24px; border-radius: var(--radius-surface); }
 .hero-art { height: 188px; }
 .hero-art .mascot { width: 220px; margin-top: 8px; }
 .hero-cloud { opacity: .65; }
@@ -27,34 +27,34 @@
 .section-heading h2 { font-size: 19px; font-weight: 550; letter-spacing: -.02em; }
 .mood-section { margin: 32px 0; }
 .intent-grid { display: flex; gap: 8px; }
-.intent { flex: 1; min-height: 56px; padding: 12px 8px; flex-direction: row; gap: 8px; border-radius: 12px; background: var(--tone-eeeee5, #eeeee5); color: var(--tone-355848, #355848); }
+.intent { flex: 1; min-height: 56px; padding: 12px 8px; flex-direction: row; gap: 8px; border-radius: 12px; background: var(--neutral); color: var(--primary); }
 .intent svg { width: 19px; }
-.intent:hover { transform: none; box-shadow: none; background: var(--tone-e4ebe3, #e4ebe3); }
-.intent:active { background: var(--tone-d6e1d3, #d6e1d3); }
+.intent:hover { transform: none; box-shadow: none; background: var(--selected); }
+.intent:active { background: var(--selected-strong); }
 .home-practices { gap: 0; display: block; }
-.practice-card.compact { border: 0; border-radius: 0; border-bottom: 1px solid var(--tone-e7e5dc, #e7e5dc); background: transparent; padding: 20px 0; gap: 16px; }
+.practice-card.compact { border: 0; border-radius: 0; border-bottom: 1px solid var(--border); background: transparent; padding: 20px 0; gap: 16px; }
 .compact h3 { font-size: 17px; margin: 4px 0 8px; }
 .compact .practice-art { border-radius: 16px; width: 48px; height: 56px; }
 .practice-card:hover { transform: none; box-shadow: none; }
 .practice-card:active .card-arrow { transform: translateX(3px); }
-.technique-label { display: block; font-size: 12px; line-height: 1.5; color: var(--tone-62685f, #62685f); }
+.technique-label { display: block; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .duration { font-size: 12px; }
 .duration > span { margin-left: 4px; }
-.bottom-nav { backdrop-filter: none; background: var(--tone-faf7f2, #faf7f2); }
+.bottom-nav { backdrop-filter: none; background: var(--canvas); }
 .bottom-nav button { border-radius: 12px; font-size: 11px; }
 .practices-page h1 { font-size: 38px; margin-top: 8px; }
 .filters { margin-top: 24px; margin-bottom: 8px; }
 .filters button { padding: 8px 16px; font-size: 13px; border-radius: 12px; }
 .practice-grid { display: block; }
-.practice-grid .practice-card { background: transparent; border-radius: 0; border-bottom: 1px solid var(--tone-e7e5dc, #e7e5dc); padding: 24px 0; gap: 16px; flex-wrap: nowrap; }
+.practice-grid .practice-card { background: transparent; border-radius: 0; border-bottom: 1px solid var(--border); padding: 24px 0; gap: 16px; flex-wrap: nowrap; }
 .practice-grid .practice-card:not(.compact) .practice-art { width: 48px; height: 72px; justify-content: center; }
 .practice-grid .practice-card .practice-copy { min-width: 0; }
 .practice-grid .practice-card:not(.compact) .card-arrow { position: static; flex-shrink: 0; }
 .practice-grid .practice-art { width: 48px; height: 72px; border-radius: 16px; }
-.practice-grid .peach .practice-art { background: var(--tone-f4e4d6, #f4e4d6); }
-.practice-grid .sage .practice-art { background: var(--tone-e4ebe3, #e4ebe3); }
-.practice-grid .lavender .practice-art { background: var(--tone-eae5ef, #eae5ef); }
-.practice-grid .sand .practice-art { background: var(--tone-eee8dc, #eee8dc); }
+.practice-grid .peach .practice-art { background: var(--peach); }
+.practice-grid .lilac .practice-art { background: var(--selected); }
+.practice-grid .lavender .practice-art { background: var(--lavender); }
+.practice-grid .sand .practice-art { background: var(--sand); }
 .practice-grid .practice-art svg { width: 27px; }
 .practice-grid .art-ring { display: none; }
 .practice-copy h3 { margin: 4px 0 8px; }

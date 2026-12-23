@@ -43,7 +43,7 @@ En producción se registra un service worker que guarda el shell, los guiones y 
 
 El panel de Vaul tiene un contenedor sin scroll y un cuerpo con scroll limitado al contenido. El pseudo-elemento extendido de Vaul está desactivado para impedir el espacio vacío que producía un recorrido adicional de dos alturas de panel.
 
-Paleta: marfil #FAF7F2, crema #FFFDFA, salvia #E4EBE3, bosque #355848, arcilla #C98F75, carbón #292F2B, gris oliva #62685F. Espaciado, jerarquía, contraste y controles móviles siguen Refactoring UI.
+Paleta lavanda y durazno, basada en «lavender inspiration2» de jana.uchytilova en [Adobe Color](https://color.adobe.com/explore?q=lavender). El tema claro combina fondo cálido #FFF8F3, lavanda #755896 y durazno #FFE1CC. El modo oscuro usa fondo ciruela #211925, lavanda #CBB0E6 y acentos durazno suaves. Los colores semánticos se centralizan en `src/theme.css`, coordinados con los controles de HeroUI. Espaciado, jerarquía, contraste y controles móviles siguen Refactoring UI.
 
 La pasada de diseño usa [unslop-ui v2](https://github.com/JCarterJohnson/vibecoded-design-tells/blob/main/skill/SKILL.md), localizada en [Reddit](https://www.reddit.com/r/ClaudeAI/comments/1ubc02m/unslopui_v2_a_claude_skill_that_flags_and_removes/). Se preservó la paleta aprobada y la mascota original; se retiraron etiquetas de relleno, tarjetas repetidas y animaciones de entrada uniformes. El inicio prioriza comenzar una sesión, y la biblioteca usa filas legibles. No se usa Impeccable ni se añadieron dependencias de diseño. `scripts/devibe_scan.py` procede de ese repositorio y usa solo la biblioteca estándar de Python. `npm run design:scan` ejecuta el escáner orientativo; no sustituye revisar las capturas.
 

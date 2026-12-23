@@ -5,15 +5,11 @@
 
 :root {
   font-family: "DM Sans", sans-serif;
-  color: var(--tone-292f2b, #292f2b);
-  background: var(--tone-faf7f2, #faf7f2);
+  color: var(--ink);
+  background: var(--canvas);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --cream: var(--tone-faf7f2, #faf7f2);
-  --green: var(--tone-355848, #355848);
-  --muted: var(--tone-62685f, #62685f);
-  --line: var(--tone-e7e5dc, #e7e5dc);
 }
 * {
   box-sizing: border-box;
@@ -32,7 +28,7 @@ button {
 }
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid var(--tone-355848, #355848);
+  outline: 3px solid var(--primary);
   outline-offset: 4px;
 }
 button:disabled {
@@ -60,7 +56,7 @@ h1 {
 }
 h1 em {
   font-weight: 400;
-  color: var(--green);
+  color: var(--primary);
 }
 p {
   color: var(--muted);
@@ -91,7 +87,7 @@ main:focus {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: var(--green);
+  color: var(--primary);
   font-family: "Lora", Georgia, serif;
   font-size: 30px;
   font-weight: 500;
@@ -105,12 +101,12 @@ main:focus {
   font-weight: 400;
   letter-spacing: 0.1px;
   margin-left: 8px;
-  color: var(--tone-62685f, #62685f);
+  color: var(--muted);
   display: none;
 }
 .settings-button {
-  background: var(--tone-eeeee5, #eeeee5) !important;
-  color: var(--tone-355848, #355848) !important;
+  background: var(--neutral) !important;
+  color: var(--primary) !important;
   width: 44px !important;
   height: 44px !important;
   min-width: 44px !important;
@@ -123,12 +119,12 @@ main:focus {
   letter-spacing: 1.65px;
   font-weight: 650;
   line-height: 1.5;
-  color: var(--tone-62685f, #62685f);
+  color: var(--muted);
   display: block;
 }
 .tiny-dot {
   display: inline-block;
-  background: var(--tone-819879, #819879);
+  background: var(--progress);
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -142,8 +138,8 @@ main:focus {
 }
 .hero-card {
   margin-top: 28px;
-  background: var(--tone-f1e7d9, #f1e7d9);
-  border: 1px solid var(--tone-e9dfd0, #e9dfd0);
+  background: var(--hero);
+  border: 1px solid var(--border);
   border-radius: 28px;
   overflow: hidden;
   position: relative;
@@ -173,7 +169,7 @@ main:focus {
   left: 50%;
   top: 49%;
   transform: translate(-50%, -50%);
-  border: 1px solid var(--tone-e3d4be, #e3d4be);
+  border: 1px solid var(--orbit-warm);
   border-radius: 50%;
   z-index: -1;
 }
@@ -189,7 +185,7 @@ main:focus {
   position: absolute;
   width: 55px;
   height: 17px;
-  background: var(--tone-fcf7ed, #fcf7ed);
+  background: var(--cloud);
   border-radius: 50%;
   opacity: 0.8;
 }
@@ -207,7 +203,7 @@ main:focus {
   bottom: 9px;
   font-size: 10px;
   letter-spacing: 1.2px;
-  color: var(--tone-806d51, #806d51);
+  color: var(--peach-ink);
 }
 .hero-copy {
   padding: 14px 24px 24px;
@@ -220,8 +216,8 @@ main:focus {
   font-size: 9px;
   font-weight: 650;
   letter-spacing: 1.2px;
-  color: var(--tone-5d634e, #5d634e);
-  background: var(--tone-fffcf47a, #fffcf47a);
+  color: var(--muted);
+  background: var(--surface-translucent);
   padding: 7px 10px;
   border-radius: 20px;
 }
@@ -241,7 +237,7 @@ main:focus {
   min-height: 56px !important;
   font-size: 14px !important;
   font-weight: 550 !important;
-  box-shadow: 0 3px 4px var(--tone-35584808, #35584808);
+  box-shadow: 0 3px 4px var(--shadow);
 }
 .hero-copy .primary-button {
   margin-top: 20px;
@@ -250,7 +246,7 @@ main:focus {
   display: block;
   margin-top: 12px;
   font-size: 10px;
-  color: var(--tone-6f705d, #6f705d);
+  color: var(--muted);
   letter-spacing: 0.3px;
 }
 .mood-section {
@@ -264,7 +260,7 @@ main:focus {
   margin-bottom: 16px;
 }
 .section-heading > svg {
-  color: var(--tone-7f9a7c, #7f9a7c);
+  color: var(--accent);
 }
 .section-heading .eyebrow {
   font-size: 8px;
@@ -288,38 +284,38 @@ main:focus {
   gap: 12px;
   padding: 20px 8px 16px;
   min-height: 105px;
-  color: var(--tone-455447, #455447);
+  color: var(--muted);
   transition:
     transform 0.2s,
     box-shadow 0.2s;
 }
 .intent:hover {
   transform: translateY(-3px);
-  box-shadow: 0 5px 10px var(--tone-292f2b08, #292f2b08);
+  box-shadow: 0 5px 10px var(--shadow);
 }
 .intent span {
   font-size: 12px;
   font-weight: 500;
 }
 .peach {
-  background: var(--tone-f4e4d6, #f4e4d6);
-  color: var(--tone-77513e, #77513e);
+  background: var(--peach);
+  color: var(--peach-ink);
 }
-.sage {
-  background: var(--tone-e4ebe3, #e4ebe3);
-  color: var(--tone-355848, #355848);
+.lilac {
+  background: var(--selected);
+  color: var(--primary);
 }
 .lavender {
-  background: var(--tone-eae5ef, #eae5ef);
-  color: var(--tone-65536f, #65536f);
+  background: var(--lavender);
+  color: var(--lavender-ink);
 }
 .sand {
-  background: var(--tone-eee8dc, #eee8dc);
-  color: var(--tone-736248, #736248);
+  background: var(--sand);
+  color: var(--sand-ink);
 }
 .text-button {
   font-size: 11px;
-  color: var(--tone-355848, #355848);
+  color: var(--primary);
   white-space: nowrap;
   display: flex;
   align-items: center;
@@ -347,7 +343,7 @@ main:focus {
 }
 .practice-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 7px 15px var(--tone-292f2b08, #292f2b08);
+  box-shadow: 0 7px 15px var(--shadow);
 }
 .practice-art {
   width: 70px;
@@ -373,7 +369,7 @@ main:focus {
   font-size: 19px;
   letter-spacing: -0.5px;
   margin: 6px 0 8px;
-  color: var(--tone-292f2b, #292f2b);
+  color: var(--ink);
   line-height: 1.3;
 }
 .practice-copy .eyebrow {
@@ -389,7 +385,7 @@ main:focus {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: var(--tone-62685f, #62685f);
+  color: var(--muted);
 }
 .duration > span {
   margin-left: 3px;
@@ -400,24 +396,24 @@ main:focus {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--tone-fff7, #fff7);
+  background: var(--surface-translucent);
   flex-shrink: 0;
 }
 .practice-card.compact {
   padding: 16px;
   border-radius: 20px;
-  background: var(--tone-fffdfa, #fffdfa);
-  border: 1px solid var(--tone-e8e6dd, #e8e6dd);
+  background: var(--surface);
+  border: 1px solid var(--border);
   gap: 12px;
 }
 .compact .practice-art {
   width: 49px;
   height: 54px;
   border-radius: 16px;
-  background: var(--tone-e4ebe3, #e4ebe3);
+  background: var(--selected);
 }
 .compact.lavender .practice-art {
-  background: var(--tone-eae5ef, #eae5ef);
+  background: var(--lavender);
 }
 .compact h3 {
   font-size: 16px;
@@ -435,13 +431,13 @@ main:focus {
   align-items: center;
   justify-content: center;
   margin: 32px 0 12px;
-  color: var(--tone-9b7d65, #9b7d65);
+  color: var(--peach-ink);
   text-align: center;
 }
 .gentle-note p {
   font-size: 11px;
   line-height: 1.8;
-  color: var(--tone-7e7a6d, #7e7a6d);
+  color: var(--muted);
 }
 .gentle-note strong {
   font-weight: 400;
@@ -453,9 +449,9 @@ main:focus {
   transform: translateX(-50%);
   width: 100%;
   max-width: 1160px;
-  background: var(--tone-faf7f2f5, #faf7f2f5);
+  background: var(--canvas-translucent);
   backdrop-filter: blur(16px);
-  border-top: 1px solid var(--tone-e7e5dc, #e7e5dc);
+  border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-around;
   padding: 10px 16px max(12px, env(safe-area-inset-bottom));
@@ -468,14 +464,14 @@ main:focus {
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  color: var(--tone-767b71, #767b71);
+  color: var(--muted);
   border-radius: 20px;
   padding: 8px 0;
   font-size: 10px;
 }
 .bottom-nav button.active {
-  color: var(--tone-355848, #355848);
-  background: var(--tone-e4ebe3, #e4ebe3);
+  color: var(--primary);
+  background: var(--selected);
 }
 .bottom-nav button.active svg {
   stroke-width: 2;
@@ -495,14 +491,14 @@ main:focus {
   font-size: 12px;
   min-height: 44px;
   padding: 10px 18px;
-  border: 1px solid var(--tone-dedfd3, #dedfd3);
+  border: 1px solid var(--border);
   border-radius: 30px;
-  color: var(--tone-62685f, #62685f);
+  color: var(--muted);
 }
 .filters button.active {
-  color: white;
-  background: var(--tone-355848, #355848);
-  border-color: var(--tone-355848, #355848);
+  color: var(--on-primary);
+  background: var(--primary);
+  border-color: var(--primary);
 }
 .practice-grid {
   display: grid;
@@ -513,7 +509,7 @@ main:focus {
   gap: 14px;
   align-items: center;
   margin: 28px 0;
-  color: var(--tone-7f9a7c, #7f9a7c);
+  color: var(--accent);
 }
 .library-note strong {
   font-size: 13px;
@@ -541,7 +537,7 @@ main:focus {
   font-size: 26px;
 }
 .session-header button {
-  color: var(--tone-355848, #355848);
+  color: var(--primary);
 }
 .session-title {
   margin-top: 32px;
@@ -568,14 +564,14 @@ main:focus {
   position: absolute;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid var(--tone-dbe2d5, #dbe2d5);
+  border: 1px solid var(--orbit);
 }
 .track-one {
   width: 240px;
 }
 .track-two {
   width: 290px;
-  border-color: var(--tone-e6e8dd, #e6e8dd);
+  border-color: var(--orbit-subtle);
 }
 .breath-orb {
   height: 196px;
@@ -583,7 +579,7 @@ main:focus {
   display: grid;
   place-items: center;
   border-radius: 48% 52% 48% 52%;
-  background: var(--tone-e7d6b6, #e7d6b6);
+  background: var(--orb);
   box-shadow: none;
   will-change: transform;
 }
@@ -594,7 +590,7 @@ main:focus {
 .stage-spark {
   position: absolute;
   font-size: 29px;
-  color: var(--tone-a4b291, #a4b291);
+  color: var(--accent);
 }
 .spark-a {
   left: 8%;
@@ -611,7 +607,7 @@ main:focus {
 .phase-copy h2 {
   font-family: "Lora", serif;
   font-size: 27px;
-  color: var(--tone-355848, #355848);
+  color: var(--primary);
 }
 .phase-copy p {
   font-size: 12px;
@@ -623,7 +619,7 @@ main:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--tone-355848, #355848);
+  color: var(--primary);
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
 }
@@ -633,11 +629,11 @@ main:focus {
 .time-label {
   font-size: 8px;
   letter-spacing: 2px;
-  color: var(--tone-62685f, #62685f);
+  color: var(--muted);
 }
 .session-progress {
   height: 3px;
-  background: var(--tone-e1e4d9, #e1e4d9);
+  background: var(--track);
   border-radius: 4px;
   width: 190px;
   margin: 20px auto 26px;
@@ -645,7 +641,7 @@ main:focus {
 }
 .session-progress > div {
   height: 100%;
-  background: var(--tone-819879, #819879);
+  background: var(--progress);
   border-radius: 4px;
 }
 .session-controls {
@@ -655,21 +651,21 @@ main:focus {
   gap: 24px;
 }
 .session-controls > button {
-  color: var(--tone-355848, #355848);
+  color: var(--primary);
 }
 .session-controls .pause-button {
   height: 58px !important;
   min-width: 160px;
-  color: var(--tone-fff, #fff);
+  color: var(--on-primary);
   gap: 10px;
   font-size: 14px;
 }
 .haptic-active {
-  background: var(--tone-e4ebe3, #e4ebe3) !important;
+  background: var(--selected) !important;
 }
 .end-button {
   font-size: 12px;
-  color: var(--tone-62685f, #62685f);
+  color: var(--muted);
   text-decoration: underline;
   text-underline-offset: 4px;
   min-height: 48px;
@@ -682,7 +678,7 @@ main:focus {
 .drawer-overlay {
   position: fixed;
   inset: 0;
-  background: var(--tone-26362c55, #26362c55);
+  background: var(--overlay);
   backdrop-filter: blur(4px);
   z-index: 40;
 }
@@ -695,17 +691,17 @@ main:focus {
   max-width: 520px;
   max-height: 93dvh;
   overflow-y: auto;
-  background: var(--tone-faf7f2, #faf7f2);
+  background: var(--canvas);
   border-radius: 30px 30px 0 0;
   z-index: 50;
   padding: 12px 24px max(24px, env(safe-area-inset-bottom));
   outline: none;
-  box-shadow: 0 -10px 60px var(--tone-29362a0f, #29362a0f);
+  box-shadow: 0 -10px 60px var(--shadow-sheet);
 }
 .drawer-handle {
   width: 36px;
   height: 4px;
-  background: var(--tone-d2d7c9, #d2d7c9);
+  background: var(--handle);
   border-radius: 4px;
   margin: 0 auto 30px;
 }
@@ -713,7 +709,7 @@ main:focus {
   position: absolute !important;
   right: 12px;
   top: 19px;
-  color: var(--tone-62685f, #62685f);
+  color: var(--muted);
 }
 .drawer-art {
   display: grid;
@@ -733,14 +729,14 @@ main:focus {
 .drawer-content [id$="description"] {
   font-size: 14px;
   line-height: 1.7;
-  color: var(--tone-62685f, #62685f);
+  color: var(--muted);
 }
 .duration-heading {
   display: flex;
   align-items: center;
   gap: 8px;
   margin: 24px 0 12px;
-  color: var(--tone-355848, #355848);
+  color: var(--primary);
   font-size: 13px;
 }
 .duration-heading strong {
@@ -756,17 +752,17 @@ main:focus {
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  border: 1px solid var(--tone-dcded1, #dcded1);
+  border: 1px solid var(--border);
   border-radius: 15px;
   flex: 1;
   font-size: 13px;
-  color: var(--tone-62685f, #62685f);
+  color: var(--muted);
 }
 .duration-options .selected,
 .mood-options .selected {
-  background: var(--tone-e4ebe3, #e4ebe3);
-  border-color: var(--tone-355848, #355848);
-  color: var(--tone-355848, #355848);
+  background: var(--selected);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 .preference-row {
   display: flex;
@@ -774,7 +770,7 @@ main:focus {
   align-items: center;
   gap: 16px;
   padding: 22px 0;
-  border-bottom: 1px solid var(--tone-e7e5dc, #e7e5dc);
+  border-bottom: 1px solid var(--border);
 }
 .preference-row strong {
   font-size: 14px;
@@ -783,7 +779,7 @@ main:focus {
 }
 .preference-row span:not([data-slot]) {
   font-size: 11px;
-  color: var(--tone-62685f, #62685f);
+  color: var(--muted);
   display: block;
   margin-top: 5px;
 }
@@ -796,7 +792,7 @@ main:focus {
   text-align: center;
   font-size: 10px;
   margin: 12px 0;
-  color: var(--tone-62685f, #62685f);
+  color: var(--muted);
 }
 .swipe-hint {
   display: flex;
@@ -804,7 +800,7 @@ main:focus {
   justify-content: center;
   gap: 4px;
   font-size: 9px;
-  color: var(--tone-70776b, #70776b);
+  color: var(--muted);
   margin-top: 18px;
 }
 .audio-note {
@@ -812,7 +808,7 @@ main:focus {
   align-items: center;
   gap: 15px;
   margin: 24px 0;
-  color: var(--tone-355848, #355848);
+  color: var(--primary);
 }
 .audio-note p {
   font-size: 13px;
@@ -827,7 +823,7 @@ main:focus {
   margin: 24px 0;
 }
 .stats > div {
-  background: var(--tone-e4ebe3, #e4ebe3);
+  background: var(--selected);
   border-radius: 20px;
   padding: 24px 16px;
   display: flex;
@@ -838,11 +834,11 @@ main:focus {
   font-family: "Lora", serif;
   font-size: 34px;
   font-weight: 400;
-  color: var(--tone-355848, #355848);
+  color: var(--primary);
 }
 .stats span {
   font-size: 11px;
-  color: var(--tone-62685f, #62685f);
+  color: var(--muted);
 }
 .empty-history {
   text-align: center;
@@ -860,7 +856,7 @@ main:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--tone-e7e5dc, #e7e5dc);
+  border-bottom: 1px solid var(--border);
   font-size: 12px;
 }
 .history-list strong {
@@ -869,7 +865,7 @@ main:focus {
 }
 .history-list small {
   display: block;
-  color: var(--tone-62685f, #62685f);
+  color: var(--muted);
   margin-top: 4px;
 }
 .history-list {
@@ -899,7 +895,7 @@ main:focus {
 }
 .mood-options button {
   padding: 12px;
-  border: 1px solid var(--tone-dcded1, #dcded1);
+  border: 1px solid var(--border);
   border-radius: 20px;
   font-size: 12px;
   min-height: 48px;
@@ -912,8 +908,8 @@ main:focus {
   left: 16px;
   top: -100px;
   z-index: 100;
-  background: var(--tone-355848, #355848);
-  color: white;
+  background: var(--primary);
+  color: var(--on-primary);
   padding: 16px;
   border-radius: 12px;
 }
@@ -974,10 +970,10 @@ main:focus {
   }
   .bottom-nav {
     max-width: 680px;
-    border: 1px solid var(--tone-e7e5dc, #e7e5dc);
+    border: 1px solid var(--border);
     border-radius: 26px;
     bottom: 16px;
-    box-shadow: 0 4px 25px var(--tone-35584808, #35584808);
+    box-shadow: 0 4px 25px var(--shadow);
     padding: 8px 24px;
   }
   .bottom-nav button {
@@ -1036,7 +1032,7 @@ main:focus {
     padding: 16px 32px 24px;
   }
   .drawer-overlay {
-    background: var(--tone-26362c66, #26362c66);
+    background: var(--overlay-strong);
   }
   .session-controls {
     margin-top: 28px;

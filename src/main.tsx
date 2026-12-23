@@ -5,7 +5,7 @@ import App from "./App";
 import "./styles.css";
 import "./refinements.css";
 import "./features.css";
-import "./dark.css";
+import "./theme.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

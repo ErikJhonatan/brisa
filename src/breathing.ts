@@ -48,7 +48,7 @@ export const practices: Practice[] = [
       "Un ritmo equilibrado para hacer una pausa y volver al presente.",
     category: "Enfoque",
     minutes: 2,
-    tone: "sage",
+    tone: "lilac",
     icon: "square",
     instruction:
       "Inhala, haz una pausa, exhala y vuelve a pausar: cuatro segundos por etapa. Si retener el aire te incomoda, elige Un respiro lento.",
@@ -169,7 +169,7 @@ practices.push(
       "Observa la respiración tal como es. Cuando te distraigas, vuelve con amabilidad.",
     category: "Enfoque",
     minutes: 5,
-    tone: "sage",
+    tone: "lilac",
     icon: "sun",
     instruction:
       "Elige una postura cómoda. Nota el contacto del cuerpo con el asiento o el suelo. Observa tu respiración sin controlarla. Distraerse es normal: nota lo que pasó y vuelve, sin juzgarte.",

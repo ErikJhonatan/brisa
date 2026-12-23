@@ -94,6 +94,10 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", settings.dark);
     document.documentElement.style.colorScheme = settings.dark ? "dark" : "light";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      settings.dark ? "#211925" : "#FFF8F3",
+    );
   }, [settings.dark]);
   const setHaptics = (haptics: boolean) =>
     setSettings((s) => ({ ...s, haptics }));
@@ -740,7 +744,7 @@ export default function App() {
                     text: "Enfocarme",
                     icon: Sun,
                     filter: "Enfoque",
-                    tone: "sage",
+                    tone: "lilac",
                   },
                   {
                     text: "Descansar",
